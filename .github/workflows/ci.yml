@@ -43,6 +43,16 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check generated files are committed (timezone names vary with Node's ICU data)
+        run: |
+          drift=$(git status --porcelain -- . ':!src/types/iana-timezones.ts')
+          if [ -n "$drift" ]; then
+            echo "::error::pnpm build changed tracked files. Generated docs, llms.txt and the skill must match the source. Fix: run pnpm build and commit the result."
+            echo "$drift"
+            git diff --stat
+            exit 1
+          fi
+
       - name: Test installed package
         run: pnpm smoke:tarball
 

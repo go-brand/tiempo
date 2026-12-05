@@ -18,6 +18,7 @@ import * as path from 'node:path';
 import * as os from 'node:os';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { DOC_CATEGORIES } from './categories.ts';
 
 const DOCS_DIR = 'www/content/docs';
 const GUIDES_DIR = 'www/content/guides';
@@ -42,22 +43,6 @@ const GLOBAL_SKILL_MD_PATH = path.join(GLOBAL_SKILL_DIR, 'SKILL.md');
 // state. Run `SYNC_GLOBAL_SKILL=1 pnpm generate:docs` to sync.
 const SYNC_GLOBAL_SKILL =
   process.env.SYNC_GLOBAL_SKILL === '1' || process.env.SYNC_GLOBAL_SKILL === 'true';
-
-// Categories to process (in order for llms.txt)
-const CATEGORIES = [
-  'conversion',
-  'current-time',
-  'formatting',
-  'arithmetic',
-  'boundaries',
-  'rounding',
-  'comparison',
-  'selection',
-  'difference',
-  'business-days',
-  'intervals',
-  'utilities'
-] as const;
 
 // Category metadata for llms.txt
 const CATEGORY_TITLES: Record<string, string> = {
@@ -227,7 +212,7 @@ function loadPosts(): DocFile[] {
  * Load the function reference pages
  */
 function loadDocFiles(): DocFile[] {
-  return CATEGORIES.flatMap((category) => loadFolder(category));
+  return DOC_CATEGORIES.flatMap((category) => loadFolder(category));
 }
 
 function loadTopLevelDocFiles(): DocFile[] {
@@ -412,7 +397,7 @@ function generateSkillRefs(docs: DocFile[], guides: DocFile[]): void {
     console.log(`  ✓ ${outPath}`);
   }
 
-  for (const category of CATEGORIES) {
+  for (const category of DOC_CATEGORIES) {
     fs.rmSync(path.join(SKILL_REFS_DIR, category), {
       recursive: true,
       force: true
@@ -498,7 +483,7 @@ function generateLlmsTxt(docs: DocFile[], guides: DocFile[], posts: DocFile[]): 
   }
 
   // Generate category sections
-  for (const category of CATEGORIES) {
+  for (const category of DOC_CATEGORIES) {
     const categoryDocs = byCategory.get(category);
     if (!categoryDocs || categoryDocs.length === 0) continue;
 
@@ -575,7 +560,7 @@ function generateSkillMd(docs: DocFile[]): void {
   }
 
   // Generate category tables (all categories have reference links)
-  for (const category of CATEGORIES) {
+  for (const category of DOC_CATEGORIES) {
     const categoryDocs = byCategory.get(category);
     if (!categoryDocs || categoryDocs.length === 0) continue;
 
