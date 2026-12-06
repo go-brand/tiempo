@@ -13,26 +13,11 @@ import * as ts from 'typescript';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DOC_CATEGORIES } from './categories.ts';
 import { capabilityCell, capabilityMatrixIntro } from './capability-matrix-semantics.ts';
 
 const OUT_PATH = 'www/content/docs/type-matrix.mdx';
 const DOCS_DIR = 'www/content/docs';
-
-// Category order mirrors the rest of the docs.
-const CATEGORIES = [
-  'conversion',
-  'current-time',
-  'formatting',
-  'arithmetic',
-  'boundaries',
-  'rounding',
-  'comparison',
-  'selection',
-  'difference',
-  'business-days',
-  'intervals',
-  'utilities'
-] as const;
 
 const CATEGORY_TITLES: Record<string, string> = {
   conversion: 'Conversion',
@@ -68,7 +53,7 @@ function camelToKebab(name: string): string {
 /** Map each documented function slug to its category folder. */
 function buildCategoryIndex(): Map<string, string> {
   const index = new Map<string, string>();
-  for (const category of CATEGORIES) {
+  for (const category of DOC_CATEGORIES) {
     const dir = path.join(DOCS_DIR, category);
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir)) {
@@ -168,7 +153,7 @@ function render(rows: Row[]): string {
     (grouped.get(category) ?? grouped.set(category, []).get(category)!).push(row);
   }
 
-  const order = [...CATEGORIES, 'other'];
+  const order = [...DOC_CATEGORIES, 'other'];
 
   const lines: string[] = [
     '---',

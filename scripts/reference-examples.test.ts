@@ -1,28 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DOC_CATEGORIES } from './categories';
 import { codeBlocks, runExample } from './reference-examples';
 
-// fs.globSync needs Node 22; CI also tests Node 20.
 const files = (dir: string, extension: string) =>
   readdirSync(dir)
     .filter((name) => name.endsWith(extension))
     .map((name) => `${dir}/${name}`);
-
-// Pages whose examples are complete programs with exact `// result` comments.
-const REFERENCE_SECTIONS = [
-  'conversion',
-  'formatting',
-  'current-time',
-  'boundaries',
-  'rounding',
-  'arithmetic',
-  'comparison',
-  'selection',
-  'difference',
-  'business-days',
-  'intervals',
-  'utilities'
-];
 
 const EXECUTABLE_PAGES = [
   'README.md',
@@ -30,7 +14,7 @@ const EXECUTABLE_PAGES = [
   'www/content/docs/recipes.mdx',
   ...files('www/content/guides', '.mdx').filter((file) => !file.endsWith('/index.mdx')),
   ...files('www/content/blog', '.mdx'),
-  ...REFERENCE_SECTIONS.flatMap((section) => files(`www/content/docs/${section}`, '.mdx'))
+  ...DOC_CATEGORIES.flatMap((section) => files(`www/content/docs/${section}`, '.mdx'))
 ];
 
 describe('reference page examples', () => {
