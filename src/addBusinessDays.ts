@@ -1,6 +1,6 @@
 import { type Temporal, isPlainDate } from './shared/temporal';
 import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
-import { addBusinessDaysSkipping } from './shared/businessDays';
+import { businessDayOffset } from './shared/businessDays';
 
 /**
  * Adds business days (Monday–Friday), skipping weekends and any holidays you pass.
@@ -56,7 +56,8 @@ export function addBusinessDays(
   holidays: readonly Temporal.PlainDate[] = []
 ): Temporal.ZonedDateTime | Temporal.PlainDate {
   if (isPlainDate(input)) {
-    return addBusinessDaysSkipping(input, days, holidays);
+    return input.add({ days: businessDayOffset(input, days, holidays) });
   }
-  return addBusinessDaysSkipping(normalizeTemporalInput(input), days, holidays);
+  const zoned = normalizeTemporalInput(input);
+  return zoned.add({ days: businessDayOffset(zoned, days, holidays) });
 }

@@ -11,13 +11,9 @@ export function isWeekendDay(dayOfWeek: number): boolean {
 
 /**
  * @internal
- * Adds days counting only Monday–Friday. The result keeps the input's type,
- * time of day, and timezone.
+ * Adds days counting only Monday–Friday to an ISO calendar date.
  */
-function addWeekdays<T extends { dayOfWeek: number; add(duration: { days: number }): T }>(
-  start: T,
-  days: number
-): T {
+function addWeekdays(start: Temporal.PlainDate, days: number): Temporal.PlainDate {
   if (!Number.isInteger(days)) {
     throw new RangeError('Business day counts must be integers');
   }
@@ -25,7 +21,7 @@ function addWeekdays<T extends { dayOfWeek: number; add(duration: { days: number
   // Any 7 consecutive days hold exactly 5 weekdays, so jump whole weeks. Keep
   // at least one business day to walk so a weekend landing is never returned.
   const fullWeeks = Math.max(0, Math.trunc((Math.abs(days) - 1) / 5));
-  let result = fullWeeks === 0 ? start : start.add({ days: step * fullWeeks * 7 });
+  let result = start.add({ days: step * fullWeeks * 7 });
   for (let remaining = Math.abs(days) - fullWeeks * 5; remaining > 0;) {
     result = result.add({ days: step });
     if (!isWeekendDay(result.dayOfWeek)) remaining--;
@@ -47,23 +43,34 @@ export function isoDate(
 
 /**
  * @internal
- * Adds days counting only Monday–Friday that are not holidays. Holidays are
- * matched by ISO date; those on weekends are already skipped.
+ * How many calendar days lie between the input's date and the date `days`
+ * business days away, skipping weekends and holidays. Holidays are matched by
+ * ISO date; those on weekends are already skipped. Callers move the input by
+ * this many days, so time of day and timezone carry over as in addDays.
  */
-export function addBusinessDaysSkipping<
-  T extends (Temporal.ZonedDateTime | Temporal.PlainDate) & {
-    add(duration: { days: number }): T;
-  }
->(start: T, days: number, holidays: readonly Temporal.PlainDate[]): T {
-  let result = addWeekdays<T>(start, days);
+export function businessDayOffset(
+  start: Temporal.ZonedDateTime | Temporal.PlainDate,
+  days: number,
+  holidays: readonly Temporal.PlainDate[]
+): number {
+  const from = isoDate(start);
+  return from.until(targetDate(from, days, holidays)).days;
+}
+
+function targetDate(
+  start: Temporal.PlainDate,
+  days: number,
+  holidays: readonly Temporal.PlainDate[]
+): Temporal.PlainDate {
+  let result = addWeekdays(start, days);
   const dates = weekdayHolidays(holidays);
   if (dates.length === 0 || days === 0) return result;
 
   // Each holiday passed over pushes the result one more business day along.
   // Repeat until a stretch passes no holiday, which also leaves the result off one.
   const step = days < 0 ? -1 : 1;
-  for (let from = isoDate(start); ;) {
-    const to = isoDate(result);
+  for (let from = start; ;) {
+    const to = result;
     const skipped = dates.filter((date) =>
       step > 0
         ? Temporal.PlainDate.compare(date, from) > 0 && Temporal.PlainDate.compare(date, to) <= 0
@@ -71,7 +78,7 @@ export function addBusinessDaysSkipping<
     ).length;
     if (skipped === 0) return result;
     from = to;
-    result = addWeekdays<T>(result, step * skipped);
+    result = addWeekdays(result, step * skipped);
   }
 }
 

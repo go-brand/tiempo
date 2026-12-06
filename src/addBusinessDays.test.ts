@@ -3,6 +3,7 @@ import { Temporal } from './shared/temporal';
 import { addBusinessDays } from './addBusinessDays';
 import { differenceInBusinessDays } from './differenceInBusinessDays';
 import { isWeekend } from './isWeekend';
+import { subBusinessDays } from './subBusinessDays';
 
 const date = (iso: string) => Temporal.PlainDate.from(iso);
 
@@ -37,6 +38,60 @@ describe('addBusinessDays', () => {
 
     expect(result.toString()).toBe('2025-03-10T09:00:00-04:00[America/New_York]');
     expectTypeOf(result).toEqualTypeOf<Temporal.ZonedDateTime>();
+  });
+
+  it('keeps a time that falls in a DST gap on the way', () => {
+    const friday = Temporal.ZonedDateTime.from('2025-03-07T02:30:00-05:00[America/New_York]');
+
+    expect(addBusinessDays(friday, 1).toString()).toBe(
+      '2025-03-10T02:30:00-04:00[America/New_York]'
+    );
+    expect(subBusinessDays(addBusinessDays(friday, 1), 1).toString()).toBe(friday.toString());
+  });
+
+  it('keeps wall-clock time whenever it exists on the target day', () => {
+    const zones = [
+      'America/New_York',
+      'Europe/London',
+      'Pacific/Auckland',
+      'America/Havana',
+      'Australia/Lord_Howe'
+    ];
+    const transitions = zones.flatMap((timeZone) => {
+      const found = [];
+      let next = date('2022-01-01').toZonedDateTime(timeZone).getTimeZoneTransition('next');
+      while (next && next.year < 2026) {
+        found.push(next);
+        next = next.getTimeZoneTransition('next');
+      }
+      return found;
+    });
+    let seed = 0x5eed;
+    const random = (n: number) => {
+      seed = (Math.imul(seed, 1_103_515_245) + 12_345) >>> 0;
+      return (seed >>> 16) % n;
+    };
+
+    for (let i = 0; i < 200; i++) {
+      const transition = transitions[random(transitions.length)]!;
+      const timeZone = transition.timeZoneId;
+      const days = random(41) - 20;
+      const startDate = transition.toPlainDate().subtract({ days: random(15) });
+      const time = transition
+        .toPlainTime()
+        .subtract({ minutes: 60 })
+        .add({ minutes: random(9) * 15 });
+      const start = startDate.toZonedDateTime({ timeZone, plainTime: time });
+      const result = addBusinessDays(start, days);
+      const targetDate = addBusinessDays(startDate, days);
+
+      expect(result.toPlainDate().toString()).toBe(targetDate.toString());
+      expect(result.timeZoneId).toBe(timeZone);
+      const existing = targetDate.toZonedDateTime({ timeZone, plainTime: start.toPlainTime() });
+      if (existing.toPlainTime().equals(start.toPlainTime())) {
+        expect(result.toPlainTime().toString()).toBe(start.toPlainTime().toString());
+      }
+    }
   });
 
   it('converts Instant to UTC', () => {
