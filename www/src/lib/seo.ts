@@ -42,7 +42,7 @@ export function blogTitle(title: string): string {
 
 const PUBLISHER = {
   '@type': 'Organization',
-  name: 'PostFast',
+  name: 'Postfast',
   url: 'https://post.fast'
 };
 

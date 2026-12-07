@@ -577,7 +577,7 @@ await api.tasks.update({ dueAt: toIso(rescheduled) });`;
             <br />
             Sponsored by{' '}
             <a href="https://post.fast?ref=tiempo" className="text-neutral-300 hover:text-white transition-colors">
-              PostFast
+              Postfast
             </a>
             ,{' '}
             <a href="https://usesupportbox.com?ref=tiempo" className="text-neutral-300 hover:text-white transition-colors">

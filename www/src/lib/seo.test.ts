@@ -44,7 +44,7 @@ describe('page metadata', () => {
       '@type': 'TechArticle',
       datePublished: '2026-11-15',
       dateModified: '2026-11-15',
-      author: { '@type': 'Organization', name: 'PostFast' }
+      author: { '@type': 'Organization', name: 'Postfast' }
     });
     expect(data['@graph'][1].itemListElement.map((item) => item.name)).toEqual([
       'tiempo',
