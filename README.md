@@ -1,15 +1,23 @@
+<div align="center">
+
+<a href="https://tiempo.gobrand.app"><img src="https://raw.githubusercontent.com/go-brand/tiempo/main/tiempo_banner.png" alt="tiempo: date-fns-style functions for the Temporal API" width="100%"></a>
+
 # tiempo
+
+**date-fns-style functions for the [Temporal API](https://tc39.es/proposal-temporal/docs/).**<br>
+Convert timezones, do date math that survives daylight saving time, format, parse, and count business days, in TypeScript.
 
 [![npm version](https://img.shields.io/npm/v/@gobrand/tiempo.svg)](https://www.npmjs.com/package/@gobrand/tiempo)
 [![CI](https://github.com/go-brand/tiempo/actions/workflows/ci.yml/badge.svg)](https://github.com/go-brand/tiempo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**date-fns-style functions for the [Temporal API](https://tc39.es/proposal-temporal/docs/).** Convert timezones, do date math that survives daylight saving time, format, parse, and count business days, in TypeScript.
+👉 **[Documentation](https://tiempo.gobrand.app)** · [Guides](https://tiempo.gobrand.app/guides) · [date-fns mapping](https://tiempo.gobrand.app/docs/date-fns) · [llms.txt](https://tiempo.gobrand.app/llms.txt)
 
-👉 **[Documentation](https://tiempo.gobrand.app)**
+<sub>Built and maintained by the team behind <a href="https://post.fast?ref=tiempo"><b>PostFast</b></a>.</sub>
 
-![tiempo banner](https://raw.githubusercontent.com/go-brand/tiempo/main/tiempo_banner.png)
+</div>
 
+## Why tiempo
 
 - **IANA timezone support** — Named timezone rules and DST handling through Temporal
 - **DST-aware math** — `addDays(1)` means tomorrow, even across 23- and 25-hour clock changes
@@ -18,6 +26,8 @@
 - **Type-safe domains** — Full TypeScript; mixing `PlainDate`, `PlainTime`, and timestamps fails at compile time and throws a `TypeError`
 - **Familiar API** — 100+ date-fns-style functions with matching names and argument order ([mapping](https://tiempo.gobrand.app/docs/date-fns))
 - **Tested on both runtimes** — Full test suite runs against `@js-temporal/polyfill` and native Node.js 26+ `Temporal` on every commit
+
+## Quick start
 
 ```typescript
 import { toZonedTime, addDays, format, toIso } from '@gobrand/tiempo';
@@ -83,6 +93,30 @@ Guides:
 
 For coding agents: [llms.txt](https://tiempo.gobrand.app/llms.txt), or install the Agent Skill with `npx skills add go-brand/tiempo`.
 
+## Sponsors
+
+tiempo is free and MIT licensed, kept that way by these products:
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://post.fast?ref=tiempo"><img src="https://post.fast/og-image.png" alt="PostFast: modern social media management" width="260"></a><br>
+      <a href="https://post.fast?ref=tiempo"><b>PostFast</b></a><br>
+      <sub>Schedule social media posts from Claude, ChatGPT and Codex.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://usesupportbox.com?ref=tiempo"><img src="https://usesupportbox.com/og.png" alt="Supportbox: one support inbox for all your products" width="260"></a><br>
+      <a href="https://usesupportbox.com?ref=tiempo"><b>Supportbox</b></a><br>
+      <sub>One support inbox for all your products.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://maccimo.com?ref=tiempo"><img src="https://maccimo.com/og/home.png" alt="Maccimo: the best apps for your Mac" width="260"></a><br>
+      <a href="https://maccimo.com?ref=tiempo"><b>Maccimo</b></a><br>
+      <sub>Fast, private, native Mac apps built for Apple Silicon.</sub>
+    </td>
+  </tr>
+</table>
+
 ## License
 
-MIT © [Ruben Costa](https://x.com/PonziChad) / [Go Brand](https://gobrand.app)
+MIT © [Ruben Costa](https://x.com/PonziChad) / [PostFast](https://post.fast?ref=tiempo)

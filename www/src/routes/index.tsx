@@ -574,6 +574,20 @@ await api.tasks.update({ dueAt: toIso(rescheduled) });`;
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-sm text-neutral-500">
             Built with precision. Open source under MIT.
+            <br />
+            Sponsored by{' '}
+            <a href="https://post.fast?ref=tiempo" className="text-neutral-300 hover:text-white transition-colors">
+              PostFast
+            </a>
+            ,{' '}
+            <a href="https://usesupportbox.com?ref=tiempo" className="text-neutral-300 hover:text-white transition-colors">
+              Supportbox
+            </a>{' '}
+            and{' '}
+            <a href="https://maccimo.com?ref=tiempo" className="text-neutral-300 hover:text-white transition-colors">
+              Maccimo
+            </a>
+            .
           </div>
           <div className="flex items-center gap-6">
             <a
