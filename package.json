@@ -31,6 +31,10 @@
     "url": "https://github.com/go-brand/tiempo/issues"
   },
   "license": "MIT",
+  "author": {
+    "name": "PostFast",
+    "url": "https://post.fast"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/go-brand/tiempo.git"

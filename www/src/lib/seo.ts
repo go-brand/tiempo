@@ -42,8 +42,8 @@ export function blogTitle(title: string): string {
 
 const PUBLISHER = {
   '@type': 'Organization',
-  name: 'Go Brand',
-  url: 'https://gobrand.app'
+  name: 'PostFast',
+  url: 'https://post.fast'
 };
 
 type Article = {
