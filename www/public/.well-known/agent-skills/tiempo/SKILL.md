@@ -11,7 +11,7 @@ date-fns-style functions for the Temporal API with zero-bundle Intl localization
 pnpm add @gobrand/tiempo
 ```
 
-Import from `@gobrand/tiempo` (includes `@js-temporal/polyfill`) or `@gobrand/tiempo/native` on runtimes with built-in `Temporal` (Node.js 26+, modern browsers) for zero polyfill bundle overhead.
+Import from `@gobrand/tiempo` (includes `@js-temporal/polyfill`) or `@gobrand/tiempo/native` on runtimes with built-in `Temporal` (Node.js 26+, modern browsers) for zero polyfill bundle overhead. On older runtimes, code that creates `Temporal` values itself also needs `@js-temporal/polyfill` in its own dependencies.
 
 ## Core Rules
 

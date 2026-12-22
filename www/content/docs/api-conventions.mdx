@@ -60,7 +60,7 @@ Two days between the dates; three dates in the range.
 
 ## Week, month, quarter and year ranges start at the period boundary
 
-`eachWeekOfInterval`, `eachMonthOfInterval`, `eachQuarterOfInterval` and `eachYearOfInterval` return the start of every period the range touches, so the first result can be before your start date. Weeks start on Monday.
+`eachWeekOfInterval`, `eachMonthOfInterval`, `eachQuarterOfInterval` and `eachYearOfInterval` return the start of every period the range touches, so the first result can be before your start date. Weeks start on Monday unless you pass `weekStartsOn`.
 
 ```ts
 import { toPlainDate, eachMonthOfInterval } from '@gobrand/tiempo';

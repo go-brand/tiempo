@@ -9,7 +9,7 @@ import { daysIntoWeek, type WeekOptions } from './shared/week';
  * Mixed date-only/timeline endpoints are rejected. Reversed endpoints return [].
  *
  * Returns an array of ZonedDateTime objects for each week within the interval.
- * Each element represents the first moment of the week (midnight on its first day).
+ * Each element represents the first moment of the week's first day (midnight, unless a clock change skips it).
  * Weeks start on Monday (ISO 8601) unless `weekStartsOn` says otherwise.
  * The interval is inclusive of both start and end weeks.
  *

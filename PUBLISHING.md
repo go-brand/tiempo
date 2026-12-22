@@ -74,10 +74,20 @@ pnpm release major    # 0.1.0 → 1.0.0
    - Run all tests again
    - Build the package
    - Publish to npm through trusted publishing, with provenance
+   - Publish to JSR
 
 5. **Monitor progress**:
    - Check: https://github.com/go-brand/tiempo/actions
    - Once complete, verify: https://www.npmjs.com/package/@gobrand/tiempo
+
+6. **Write the release notes** at https://github.com/go-brand/tiempo/releases, and name every change in behavior.
+
+7. **Update the website**. It is not deployed by CI:
+   ```bash
+   cd www
+   pnpm install
+   pnpm run deploy
+   ```
 
 ## What is Semantic Versioning?
 
@@ -105,7 +115,7 @@ Examples:
 
 ### MAJOR (0.1.0 → 1.0.0)
 **When:** Breaking changes - users must update their code
-**Why:** Signals to users they need to read changelog and update their code
+**Why:** Signals to users they need to read the release notes and update their code
 
 Examples:
 - Remove a function
