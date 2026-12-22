@@ -94,6 +94,7 @@ Names are matched without regard to case, and the longest match wins, so `June` 
 ## Good to know
 
 - Two-digit years (`yy`) are rejected: the century would be a guess. Timestamps (`T`, `t`) are rejected too; use [toInstant](https://tiempo.gobrand.app/docs/conversion/to-instant) with a number.
+- A 24-hour hour and AM/PM in the same text must agree: `14:00 PM` reads as 14:00, and `02:00 PM` with `HH:mm a` throws a `RangeError`. Use `hh` or `h` for 12-hour times.
 - Without an offset in the text, the time is read in `timeZone`. A time skipped by a DST change, such as 02:30 on the day clocks spring forward, moves forward by the gap, as in Temporal.
 - For ISO 8601 strings, use [toInstant](https://tiempo.gobrand.app/docs/conversion/to-instant), [toZonedTime](https://tiempo.gobrand.app/docs/conversion/to-zoned-time), or [toPlainDate](https://tiempo.gobrand.app/docs/conversion/to-plain-date) instead.
 - Text that `format` writes with a supported pattern reads back to the same fields.
