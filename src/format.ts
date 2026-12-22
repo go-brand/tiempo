@@ -3,6 +3,7 @@ import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
 import type { Timezone } from './types';
 import { formatPlainDate, type FormatPlainDateOptions } from './formatPlainDate';
 import { consumeToken } from './shared/formatTokens';
+import { intlPart } from './shared/intlPart';
 
 /** Options for `format` with an Instant or ZonedDateTime. */
 export interface FormatOptions {
@@ -283,29 +284,11 @@ function formatToken(token: string, zonedDateTime: Temporal.ZonedDateTime, local
 
 function formatPart(
   zonedDateTime: Temporal.ZonedDateTime,
-  part:
-    | 'era'
-    | 'year'
-    | 'month'
-    | 'weekday'
-    | 'day'
-    | 'hour'
-    | 'minute'
-    | 'second'
-    | 'timeZoneName',
-  style: 'narrow' | 'short' | 'long' | 'numeric' | '2-digit',
+  part: 'era' | 'month' | 'weekday' | 'timeZoneName',
+  style: 'narrow' | 'short' | 'long',
   locale: string
 ): string {
-  const options: Intl.DateTimeFormatOptions = {
-    [part]: style,
-    timeZone: zonedDateTime.timeZoneId,
-    calendar: zonedDateTime.calendarId === 'iso8601' ? undefined : zonedDateTime.calendarId
-  };
-  return (
-    new Intl.DateTimeFormat(locale, options)
-      .formatToParts(zonedDateTime.epochMilliseconds)
-      .find((value) => value.type === part)?.value ?? ''
-  );
+  return intlPart(zonedDateTime, part, { [part]: style }, locale);
 }
 
 function getOrdinalSuffix(num: number): string {
@@ -332,12 +315,7 @@ function formatTimezoneOffset(zonedDateTime: Temporal.ZonedDateTime, token: stri
  * Returns the locale's own value, e.g. "AM"/"PM" (en), "p. m." (es), "午後" (ja).
  */
 function getDayPeriod(zonedDateTime: Temporal.ZonedDateTime, locale: string): string {
-  const parts = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-    hour12: true,
-    timeZone: zonedDateTime.timeZoneId
-  }).formatToParts(zonedDateTime.epochMilliseconds);
-  return parts.find((p) => p.type === 'dayPeriod')?.value ?? '';
+  return intlPart(zonedDateTime, 'dayPeriod', { hour: 'numeric', hour12: true }, locale);
 }
 
 /** True when the day-period is recognizably ASCII AM/PM (so English widths apply). */
