@@ -1,5 +1,5 @@
 import type { Temporal } from './shared/temporal';
-import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
+import { pairWithCalendarFields, type Dated } from './shared/calendarFields';
 
 /**
  * Returns true if both datetimes fall in the same calendar month and year.
@@ -9,8 +9,11 @@ import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
  * timezone is preserved. Convert to a common timezone before calling if
  * you need to compare from a specific perspective.
  *
- * @param date1 - First datetime (Instant or ZonedDateTime)
- * @param date2 - Second datetime (Instant or ZonedDateTime)
+ * PlainDate inputs are compared as they are, with no timezone. Mixing a PlainDate with a
+ * timestamp throws a TypeError.
+ *
+ * @param date1 - First datetime (Instant or ZonedDateTime) or PlainDate
+ * @param date2 - Second value, of the same kind
  * @returns true if both dates are in the same calendar month, false otherwise
  *
  * @example
@@ -59,9 +62,10 @@ import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
 export function isSameMonth(
   date1: Temporal.Instant | Temporal.ZonedDateTime,
   date2: Temporal.Instant | Temporal.ZonedDateTime
-): boolean {
-  const zoned1 = normalizeTemporalInput(date1);
-  const zoned2 = normalizeTemporalInput(date2);
-
-  return zoned1.year === zoned2.year && zoned1.month === zoned2.month;
+): boolean;
+/** Returns true if two PlainDates fall in the same calendar month. */
+export function isSameMonth(date1: Temporal.PlainDate, date2: Temporal.PlainDate): boolean;
+export function isSameMonth(date1: Dated, date2: Dated): boolean {
+  const [a, b] = pairWithCalendarFields(date1, date2);
+  return a.year === b.year && a.month === b.month;
 }

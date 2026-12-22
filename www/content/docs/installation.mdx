@@ -13,32 +13,31 @@ tiempo runs on Node.js 22+ and in modern browsers. TypeScript is optional; if yo
 
 ## Where `Temporal` comes from
 
-tiempo depends on [`@js-temporal/polyfill`](https://github.com/js-temporal/temporal-polyfill), so it works whether or not your runtime has Temporal built in. You only need `Temporal` yourself when you create values directly, such as `Temporal.PlainDate.from('2026-03-15')`:
+tiempo uses your runtime's built-in `Temporal` when there is one (Node.js 26+, recent browsers). Everywhere else it uses [`temporal-polyfill`](https://github.com/fullcalendar/temporal-polyfill), which installs with it.
 
-- **Runtimes with built-in Temporal** (Node.js 26+, recent browsers): use the global `Temporal`.
-- **Everywhere else**: add the polyfill to your own dependencies and import it from there. tiempo installs its own copy, but pnpm does not let your code import a package you have not listed.
-
-```package-install
-@js-temporal/polyfill
-```
+To create values yourself, import `Temporal` from tiempo. You get the same one tiempo uses, on every runtime:
 
 ```ts
-import { Temporal } from '@js-temporal/polyfill';
+import { Temporal, addDays } from '@gobrand/tiempo';
+
+addDays(Temporal.PlainDate.from('2026-03-15'), 1).toString(); // "2026-03-16"
 ```
 
-The examples in these docs use `Temporal` without an import. tiempo accepts values from either source, and you can mix them.
+The examples in these docs use `Temporal` without importing it. Values from the built-in `Temporal`, from tiempo, and from another polyfill all work, and you can mix them.
+
+In TypeScript, tiempo's types match the `Temporal` types built into TypeScript 6 and later (`"lib": ["esnext"]`).
 
 ## Native entry (`@gobrand/tiempo/native`)
 
-By default, `@gobrand/tiempo` includes `@js-temporal/polyfill` so your app works everywhere out of the box (Node.js 22+, Safari, older browsers) with zero setup.
-
-Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `9.5 kB` for the full library):
+If every runtime you target has built-in `Temporal`, import from `@gobrand/tiempo/native` and no polyfill reaches your bundle: `0.5 kB` gzipped for `addDays` + `toInstant`, `2.1 kB` for `format`, and `9.6 kB` for the full library.
 
 ```ts
 import { toZonedTime, addDays, format } from '@gobrand/tiempo/native';
 ```
 
-Every function and TypeScript type is identical. Importing `@gobrand/tiempo/native` on a runtime without `globalThis.Temporal` throws a `TypeError` immediately.
+Every function and TypeScript type is identical. Importing it on a runtime without `globalThis.Temporal` throws a `TypeError` immediately.
+
+With the default entry, browser bundles include the polyfill (about 23 kB gzipped) only when you import something that creates `Temporal` values, such as `toZonedTime` or `now`. The full library with the polyfill is 33 kB.
 
 ## First conversion
 

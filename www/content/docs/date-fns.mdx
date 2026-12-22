@@ -36,6 +36,9 @@ These work like date-fns, with Temporal inputs: `addDays`, `addWeeks`, `addMonth
 | `startOfWeek(date)` (Sunday) | `startOfWeek(date)` (Monday) | ISO 8601 weeks start on Monday |
 | `startOfWeek(date, { weekStartsOn: 0 })` | `startOfWeek(date, { weekStartsOn: 7 })` | Days are numbered like Temporal's `dayOfWeek`: Sunday is 7, and 0 throws |
 | `nextDay(date, 0)`, `nextMonday(date)` … | `nextDay(date, 7)`, `nextDay(date, 1)` … | Same numbering; one function instead of fourteen |
+| `getISOWeek(date)` | `getWeek(date)` | ISO 8601 weeks by default |
+| `getWeek(date)` | `getWeek(date, { weekStartsOn: 7, firstWeekContainsDate: 1 })` | United States numbering is a choice, not the default |
+| `getISOWeekYear(date)` | `date.yearOfWeek` | Temporal property |
 | `getDay(date)` (0 = Sunday) | `date.dayOfWeek` (1 = Monday … 7 = Sunday) | Temporal property |
 | `getYear`, `getDate`, `getHours`, `getMinutes` … | `date.year`, `date.day`, `date.hour`, `date.minute` … | Temporal properties |
 | `getMonth(date)` (0 = January) | `date.month` (1 = January) | Temporal months start at 1, so tiempo has no `getMonth` to get wrong |

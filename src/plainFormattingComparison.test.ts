@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { Temporal as Polyfill } from '@js-temporal/polyfill';
+import { Temporal as LegacyPolyfill } from '@js-temporal/polyfill';
 import { Temporal } from './shared/temporal';
 import {
   format,
@@ -13,6 +13,9 @@ import {
   isPlainTimeAfter,
   type FormatOptions
 } from './index';
+
+// SAFETY: the old polyfill has the same runtime API; only its published types differ.
+const Polyfill = LegacyPolyfill as unknown as typeof Temporal;
 
 describe('formatting a PlainDate through format', () => {
   it.each(['en-US', 'es-ES', 'ja-JP'])('matches date-only formatting with locale %s', (locale) => {

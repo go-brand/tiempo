@@ -1,7 +1,10 @@
-import { Temporal as Polyfill } from '@js-temporal/polyfill';
+import { Temporal as LegacyPolyfill } from '@js-temporal/polyfill';
 import { describe, expect, it } from 'vitest';
 import * as tiempo from './index';
 import { Temporal as Selected } from './shared/temporal';
+
+// SAFETY: the old polyfill has the same runtime API; only its published types differ.
+const Polyfill = LegacyPolyfill as unknown as typeof Selected;
 
 const Native = (globalThis as unknown as { Temporal?: typeof Polyfill }).Temporal;
 

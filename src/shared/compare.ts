@@ -25,13 +25,16 @@ export function assertSameDomain(a: Comparable, b: Comparable): void {
 export function compare(a: Comparable, b: Comparable): -1 | 0 | 1 {
   assertSameDomain(a, b);
   if (isPlainDate(a)) {
-    return Temporal.PlainDate.compare(ownDate(a), ownDate(b as Temporal.PlainDate));
+    return sign(Temporal.PlainDate.compare(ownDate(a), ownDate(b as Temporal.PlainDate)));
   }
   if (isPlainTime(a)) {
-    return Temporal.PlainTime.compare(a, b as Temporal.PlainTime);
+    return sign(Temporal.PlainTime.compare(a, b as Temporal.PlainTime));
   }
-  const difference = a.epochNanoseconds - (b as Timeline).epochNanoseconds;
-  return difference < 0n ? -1 : difference > 0n ? 1 : 0;
+  return sign(a.epochNanoseconds - (b as Timeline).epochNanoseconds);
+}
+
+function sign(difference: number | bigint): -1 | 0 | 1 {
+  return difference < 0 ? -1 : difference > 0 ? 1 : 0;
 }
 
 /**

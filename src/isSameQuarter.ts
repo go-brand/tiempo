@@ -1,5 +1,5 @@
-import { type Temporal, isPlainDate } from './shared/temporal';
-import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
+import type { Temporal } from './shared/temporal';
+import { pairWithCalendarFields, type Dated } from './shared/calendarFields';
 import { quarterOfMonth } from './shared/quarter';
 
 /**
@@ -9,7 +9,8 @@ import { quarterOfMonth } from './shared/quarter';
  *
  * Instant inputs are converted to UTC; ZonedDateTime inputs keep their own
  * timezone. PlainDate inputs are compared directly — a quarter is intrinsic to
- * the calendar date, so no timezone is needed.
+ * the calendar date, so no timezone is needed. Mixing a PlainDate with a timestamp
+ * throws a TypeError.
  *
  * @param date1 - First Instant or ZonedDateTime
  * @param date2 - Second Instant or ZonedDateTime
@@ -36,12 +37,7 @@ export function isSameQuarter(
 ): boolean;
 /** Returns true if two PlainDates fall in the same calendar quarter and year. */
 export function isSameQuarter(date1: Temporal.PlainDate, date2: Temporal.PlainDate): boolean;
-export function isSameQuarter(
-  date1: Temporal.Instant | Temporal.ZonedDateTime | Temporal.PlainDate,
-  date2: Temporal.Instant | Temporal.ZonedDateTime | Temporal.PlainDate
-): boolean {
-  const a = isPlainDate(date1) ? date1 : normalizeTemporalInput(date1);
-  const b = isPlainDate(date2) ? date2 : normalizeTemporalInput(date2);
-
+export function isSameQuarter(date1: Dated, date2: Dated): boolean {
+  const [a, b] = pairWithCalendarFields(date1, date2);
   return a.year === b.year && quarterOfMonth(a.month) === quarterOfMonth(b.month);
 }

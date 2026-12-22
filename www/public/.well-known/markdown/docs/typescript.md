@@ -32,6 +32,20 @@ formatForUser('2026-03-14T18:30:00Z', { timezone: 'Asia/Tokyo' }); // "Sun 15 Ma
 
 Any string still compiles, so timezones from a database or the browser work; an unknown name throws a `RangeError` when used.
 
+## `Temporal` types
+
+tiempo exports `Temporal`, for values and for types. Its types are interchangeable with the ones built into TypeScript 6 and later, so with `"lib": ["esnext"]` you can also use the global `Temporal`.
+
+```ts
+import { Temporal, addDays } from '@gobrand/tiempo';
+
+function dueDate(issued: Temporal.PlainDate): Temporal.PlainDate {
+  return addDays(issued, 30);
+}
+
+dueDate(Temporal.PlainDate.from('2026-03-14')).toString(); // 2026-04-13
+```
+
 ## Return types follow your input
 
 ```ts
@@ -90,6 +104,7 @@ import type {
   DurationUnit,
   DayOfWeek,
   WeekOptions,
+  GetWeekOptions,
   DifferenceOptions,
   RoundToNearestHourOptions,
   RoundToNearestMinuteOptions,

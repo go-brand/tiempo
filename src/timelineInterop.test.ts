@@ -1,4 +1,5 @@
-import { Temporal as Polyfill } from '@js-temporal/polyfill';
+import { Temporal as LegacyPolyfill } from '@js-temporal/polyfill';
+import type { Temporal } from './shared/temporal';
 import { describe, expect, it } from 'vitest';
 import {
   isBefore,
@@ -10,6 +11,9 @@ import {
   eachMinuteOfInterval,
   eachWeekOfInterval
 } from './index';
+
+// SAFETY: the old polyfill has the same runtime API; only its published types differ.
+const Polyfill = LegacyPolyfill as unknown as typeof Temporal;
 
 const Native = (globalThis as unknown as { Temporal?: typeof Polyfill }).Temporal;
 

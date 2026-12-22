@@ -2,7 +2,7 @@
 
 > date-fns-style functions for the Temporal API: timezone conversion, zero-bundle Intl formatting and duration/relative-time formatting, DST-safe arithmetic, comparison, sorting, business days, and intervals.
 
-Install with `pnpm add @gobrand/tiempo` and import functions by name: `import { addDays, format } from '@gobrand/tiempo'`. On runtimes with native `Temporal` (Node.js 26+, modern browsers), import from `'@gobrand/tiempo/native'` for zero polyfill bundle overhead. On older runtimes, code that creates `Temporal` values itself also needs `@js-temporal/polyfill` in its own dependencies.
+Install with `pnpm add @gobrand/tiempo` and import functions by name: `import { addDays, format } from '@gobrand/tiempo'`. On runtimes with native `Temporal` (Node.js 26+, modern browsers), import from `'@gobrand/tiempo/native'` for zero polyfill bundle overhead. To create `Temporal` values, import it from tiempo too: `import { Temporal } from '@gobrand/tiempo'`. It is the built-in one where the runtime has it, and a polyfill elsewhere.
 
 ## Core rules
 
@@ -40,6 +40,7 @@ Install with `pnpm add @gobrand/tiempo` and import functions by name: `import { 
 
 ## Blog
 
+- [tiempo 4: built-in Temporal, smaller bundles, and week numbers](https://tiempo.gobrand.app/blog/tiempo-4): tiempo 4 uses the runtime's own Temporal when there is one, switches to a smaller polyfill, exports Temporal, and adds getWeek. What changed and how to upgrade.
 - [Temporal is built into Node.js 26: what changes for your date code](https://tiempo.gobrand.app/blog/temporal-in-node-26): Node.js 26 ships the Temporal API without a flag. What that means for the polyfill, for mixing native and polyfill values, and for bundle size.
 - [tiempo 3.2: parse, calendar differences, and weekday navigation](https://tiempo.gobrand.app/blog/tiempo-3-2): tiempo 3.2 adds parse, five calendar difference functions, areIntervalsOverlapping, nextDay and previousDay, weeks that start on Sunday, and holidays for business days.
 
@@ -119,11 +120,11 @@ Install with `pnpm add @gobrand/tiempo` and import functions by name: `import { 
 - [isToday](https://tiempo.gobrand.app/docs/comparison/is-today): Check whether a value falls on today's date in a timezone.
 - [isTomorrow](https://tiempo.gobrand.app/docs/comparison/is-tomorrow): Check whether a value falls on tomorrow's date in a timezone.
 - [isYesterday](https://tiempo.gobrand.app/docs/comparison/is-yesterday): Check whether a value falls on yesterday's date in a timezone.
-- [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day): Check whether two timestamps fall on the same calendar day.
-- [isSameWeek](https://tiempo.gobrand.app/docs/comparison/is-same-week): Check whether two timestamps fall in the same week.
-- [isSameMonth](https://tiempo.gobrand.app/docs/comparison/is-same-month): Check whether two timestamps fall in the same calendar month.
+- [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day): Check whether two dates or timestamps fall on the same calendar day.
+- [isSameWeek](https://tiempo.gobrand.app/docs/comparison/is-same-week): Check whether two dates or timestamps fall in the same week.
+- [isSameMonth](https://tiempo.gobrand.app/docs/comparison/is-same-month): Check whether two dates or timestamps fall in the same calendar month.
 - [isSameQuarter](https://tiempo.gobrand.app/docs/comparison/is-same-quarter): Check whether two dates or timestamps fall in the same calendar quarter.
-- [isSameYear](https://tiempo.gobrand.app/docs/comparison/is-same-year): Check whether two timestamps fall in the same calendar year.
+- [isSameYear](https://tiempo.gobrand.app/docs/comparison/is-same-year): Check whether two dates or timestamps fall in the same calendar year.
 
 ## Sorting & Selection
 
@@ -171,6 +172,7 @@ Install with `pnpm add @gobrand/tiempo` and import functions by name: `import { 
 ## Utilities
 
 - [getQuarter](https://tiempo.gobrand.app/docs/utilities/get-quarter): Get the calendar quarter (1 to 4) of a date or datetime.
+- [getWeek](https://tiempo.gobrand.app/docs/utilities/get-week): Get the week number (1 to 53) of a date or datetime.
 - [browserTimezone](https://tiempo.gobrand.app/docs/utilities/browser-timezone): Get the IANA timezone of the device running the code.
 
 ## Optional

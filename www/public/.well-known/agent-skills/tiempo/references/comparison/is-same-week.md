@@ -1,6 +1,6 @@
 # isSameWeek
 
-Returns `true` when both timestamps fall in the same week. Weeks run Monday to Sunday, as in ISO 8601, unless you pass `weekStartsOn`. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
+Returns `true` when both values fall in the same week. Weeks run Monday to Sunday, as in ISO 8601, unless you pass `weekStartsOn`. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
 
 ## Signature
 
@@ -10,14 +10,19 @@ function isSameWeek(
   date2: Temporal.Instant | Temporal.ZonedDateTime,
   options?: { weekStartsOn?: DayOfWeek }
 ): boolean;
+function isSameWeek(
+  date1: Temporal.PlainDate,
+  date2: Temporal.PlainDate,
+  options?: { weekStartsOn?: DayOfWeek }
+): boolean;
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `date1` | `Instant \| ZonedDateTime` | The first timestamp |
-| `date2` | `Instant \| ZonedDateTime` | The second timestamp |
+| `date1` | `Instant \| ZonedDateTime`, or `PlainDate` | The first value |
+| `date2` | Same kind as `date1` | The second value |
 | `options.weekStartsOn` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7` | First day of the week: 1 = Monday (default) … 7 = Sunday |
 
 ## Returns
@@ -51,4 +56,5 @@ isSameWeek(newYearsEve, newYearsDay); // true (both in ISO week 53 of 2026)
 
 ## Good to know
 
+- PlainDates need no timezone. Mixing a PlainDate with a timestamp is a TypeScript error and throws a `TypeError`.
 - `weekStartsOn` uses Temporal's numbering, so Sunday is 7, not 0 as in date-fns. [startOfWeek](https://tiempo.gobrand.app/docs/boundaries/start-of-week) takes the same option.

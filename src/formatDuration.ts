@@ -89,7 +89,9 @@ export function formatDuration(
 
   const selectedUnits: readonly DurationUnit[] =
     units ??
-    (isDuration(duration) ? ALL_UNITS : ALL_UNITS.filter((unit) => duration[unit] !== undefined));
+    (typeof duration === 'string' || isDuration(duration)
+      ? ALL_UNITS
+      : ALL_UNITS.filter((unit) => duration[unit] !== undefined));
 
   const record: Partial<Record<DurationUnit, number>> = {};
   const intlOptions: Record<string, string | undefined> = { style };

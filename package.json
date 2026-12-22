@@ -77,9 +77,10 @@
     "smoke:tarball": "node scripts/smoke-tarball.mjs"
   },
   "dependencies": {
-    "@js-temporal/polyfill": "^0.5.1"
+    "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
+    "@js-temporal/polyfill": "0.5.1",
     "@types/node": "22.19.6",
     "esbuild": "0.27.2",
     "jsr": "0.14.3",

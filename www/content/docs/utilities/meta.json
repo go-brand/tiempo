@@ -1,9 +1,10 @@
 {
   "title": "Utilities",
-  "description": "Read the quarter of a date and detect the browser's timezone",
+  "description": "Read the quarter or week number of a date and detect the browser's timezone",
   "icon": "Wrench",
   "pages": [
     "get-quarter",
+    "get-week",
     "browser-timezone"
   ]
 }

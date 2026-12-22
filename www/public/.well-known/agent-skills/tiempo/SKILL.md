@@ -11,7 +11,7 @@ date-fns-style functions for the Temporal API with zero-bundle Intl localization
 pnpm add @gobrand/tiempo
 ```
 
-Import from `@gobrand/tiempo` (includes `@js-temporal/polyfill`) or `@gobrand/tiempo/native` on runtimes with built-in `Temporal` (Node.js 26+, modern browsers) for zero polyfill bundle overhead. On older runtimes, code that creates `Temporal` values itself also needs `@js-temporal/polyfill` in its own dependencies.
+Import from `@gobrand/tiempo` (uses the built-in `Temporal`, or a polyfill where there is none) or `@gobrand/tiempo/native` on runtimes with built-in `Temporal` (Node.js 26+, modern browsers) for zero polyfill bundle overhead. To create `Temporal` values, import it from tiempo too: `import { Temporal } from '@gobrand/tiempo'`. It is the built-in one where the runtime has it, and a polyfill elsewhere.
 
 ## Core Rules
 
@@ -128,11 +128,11 @@ Import from `@gobrand/tiempo` (includes `@js-temporal/polyfill`) or `@gobrand/ti
 | `isToday()` | Check whether a value falls on today's date in a timezone. | [details](references/comparison/is-today.md) |
 | `isTomorrow()` | Check whether a value falls on tomorrow's date in a timezone. | [details](references/comparison/is-tomorrow.md) |
 | `isYesterday()` | Check whether a value falls on yesterday's date in a timezone. | [details](references/comparison/is-yesterday.md) |
-| `isSameDay()` | Check whether two timestamps fall on the same calendar day. | [details](references/comparison/is-same-day.md) |
-| `isSameWeek()` | Check whether two timestamps fall in the same week. | [details](references/comparison/is-same-week.md) |
-| `isSameMonth()` | Check whether two timestamps fall in the same calendar month. | [details](references/comparison/is-same-month.md) |
+| `isSameDay()` | Check whether two dates or timestamps fall on the same calendar day. | [details](references/comparison/is-same-day.md) |
+| `isSameWeek()` | Check whether two dates or timestamps fall in the same week. | [details](references/comparison/is-same-week.md) |
+| `isSameMonth()` | Check whether two dates or timestamps fall in the same calendar month. | [details](references/comparison/is-same-month.md) |
 | `isSameQuarter()` | Check whether two dates or timestamps fall in the same calendar quarter. | [details](references/comparison/is-same-quarter.md) |
-| `isSameYear()` | Check whether two timestamps fall in the same calendar year. | [details](references/comparison/is-same-year.md) |
+| `isSameYear()` | Check whether two dates or timestamps fall in the same calendar year. | [details](references/comparison/is-same-year.md) |
 | `isSameHour()` | Check whether two timestamps fall in the same clock hour. | [details](references/comparison/is-same-hour.md) |
 | `isSameMinute()` | Check whether two timestamps fall in the same clock minute. | [details](references/comparison/is-same-minute.md) |
 | `isSameSecond()` | Check whether two timestamps fall in the same clock second. | [details](references/comparison/is-same-second.md) |
@@ -205,6 +205,7 @@ Import from `@gobrand/tiempo` (includes `@js-temporal/polyfill`) or `@gobrand/ti
 | Function | Description | Reference |
 |----------|-------------|-----------|
 | `getQuarter()` | Get the calendar quarter (1 to 4) of a date or datetime. | [details](references/utilities/get-quarter.md) |
+| `getWeek()` | Get the week number (1 to 53) of a date or datetime. | [details](references/utilities/get-week.md) |
 | `browserTimezone()` | Get the IANA timezone of the device running the code. | [details](references/utilities/browser-timezone.md) |
 
 ## Types

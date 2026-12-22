@@ -40,5 +40,5 @@ isSameQuarter(june, july); // false (Q2 and Q3)
 
 ## Good to know
 
-- Mixing a PlainDate with a timestamp is a TypeScript error.
+- Mixing a PlainDate with a timestamp is a TypeScript error and throws a `TypeError`.
 - To get the quarter number, use [getQuarter](https://tiempo.gobrand.app/docs/utilities/get-quarter).

@@ -8,6 +8,11 @@ const files = (dir: string, extension: string) =>
     .filter((name) => name.endsWith(extension))
     .map((name) => `${dir}/${name}`);
 
+const importsOnlyTiempo = (block: string) => {
+  const packages = [...block.matchAll(/from '([^']+)'/g)].map((match) => match[1]);
+  return packages.length > 0 && packages.every((name) => name === '@gobrand/tiempo');
+};
+
 const EXECUTABLE_PAGES = [
   'README.md',
   'www/content/docs/date-fns.mdx',
@@ -19,7 +24,7 @@ const EXECUTABLE_PAGES = [
 
 describe('reference page examples', () => {
   it.each(EXECUTABLE_PAGES)('%s produces its documented results', async (page) => {
-    const examples = codeBlocks(page).filter((block) => block.includes("'@gobrand/tiempo'"));
+    const examples = codeBlocks(page).filter(importsOnlyTiempo);
     const checks = (await Promise.all(examples.map(runExample))).flat();
 
     expect(checks.length).toBeGreaterThan(0);

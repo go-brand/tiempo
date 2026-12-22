@@ -21,11 +21,11 @@ Convert timezones, do date math that survives daylight saving time, format, pars
 
 - **IANA timezone support** — Named timezone rules and DST handling through Temporal
 - **DST-aware math** — `addDays(1)` means tomorrow, even across 23- and 25-hour clock changes
-- **Zero-polyfill native entry** — Import from `@gobrand/tiempo/native` on Node.js 26+ and modern browsers (`< 1 kB` gzip per tree-shaken function)
+- **Built-in `Temporal` first** — Uses your runtime's own `Temporal` when it has one, and a small polyfill when it doesn't. `format` alone adds 2 kB gzipped to a browser bundle
 - **Zero-bundle localization** — `format`, `intlFormatDistance`, and `formatDuration` use standard `Intl` (`DateTimeFormat`, `RelativeTimeFormat`, `DurationFormat`) with no locale files to ship
 - **Type-safe domains** — Full TypeScript; mixing `PlainDate`, `PlainTime`, and timestamps fails at compile time and throws a `TypeError`
 - **Familiar API** — 100+ date-fns-style functions with matching names and argument order ([mapping](https://tiempo.gobrand.app/docs/date-fns))
-- **Tested on both runtimes** — Full test suite runs against `@js-temporal/polyfill` and native Node.js 26+ `Temporal` on every commit
+- **Tested on both runtimes** — Full test suite runs against the polyfill and native Node.js 26+ `Temporal` on every commit
 
 ## Quick start
 
@@ -52,11 +52,19 @@ pnpm add @gobrand/tiempo
 
 Also works with `bun add @gobrand/tiempo`, `npm install @gobrand/tiempo`, or Deno from [JSR](https://jsr.io/@gobrand/tiempo) (`deno add jsr:@gobrand/tiempo`).
 
-Works everywhere out of the box (Node.js 22+ and all modern browsers) — `@gobrand/tiempo` includes [`@js-temporal/polyfill`](https://github.com/js-temporal/temporal-polyfill) so your app never breaks on older runtimes, and accepts native `Temporal` values too.
+Works out of the box on Node.js 22+ and all modern browsers. tiempo uses the built-in `Temporal` where there is one, and [`temporal-polyfill`](https://github.com/fullcalendar/temporal-polyfill) everywhere else. Import `Temporal` from tiempo to create values on any runtime:
+
+```typescript
+import { Temporal, addDays } from '@gobrand/tiempo';
+
+addDays(Temporal.PlainDate.from('2026-03-15'), 1); // 2026-03-16
+```
+
+Upgrading from version 3? See [what changed in tiempo 4](https://tiempo.gobrand.app/blog/tiempo-4).
 
 ### Native entry (`@gobrand/tiempo/native`)
 
-Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `9.5 kB` for the full library):
+If every runtime you target has built-in `Temporal`, import from `@gobrand/tiempo/native` and no polyfill reaches your bundle: `0.5 kB` gzipped for `addDays` + `toInstant`, `2.1 kB` for `format`, and `9.6 kB` for the full library:
 
 ```typescript
 import { toZonedTime, addDays, format } from '@gobrand/tiempo/native';

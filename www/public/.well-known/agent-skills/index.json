@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use tiempo for timezone-safe date and time handling with the Temporal API in TypeScript and JavaScript.",
       "url": "/.well-known/agent-skills/tiempo/SKILL.md",
-      "digest": "sha256:69ccee068f2089d1f69b682e36a017f4b630dc46832dbf1af89c30208de27d73"
+      "digest": "sha256:1f614972c4d0fe09bd1f5fe3412745f543a0b77f81e00889e6f372ee443f05c6"
     }
   ]
 }

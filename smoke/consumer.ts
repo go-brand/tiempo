@@ -1,4 +1,4 @@
-import type { Temporal } from '@js-temporal/polyfill';
+import type { Temporal } from 'temporal-polyfill/full';
 import {
   format,
   isBefore,
@@ -131,7 +131,7 @@ console.log('✓ built-package consumer smoke passed');
 
 // Exercise native caller objects against the installed, polyfill-backed package.
 const nativeTemporal = (
-  globalThis as unknown as { Temporal?: typeof import('@js-temporal/polyfill').Temporal }
+  globalThis as unknown as { Temporal?: typeof import('temporal-polyfill/full').Temporal }
 ).Temporal;
 if (nativeTemporal) {
   const nativeStart = nativeTemporal.ZonedDateTime.from('2025-03-08T12:00[America/New_York]');

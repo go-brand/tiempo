@@ -1,5 +1,5 @@
-import { type Temporal, isPlainDate } from './shared/temporal';
-import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
+import type { Temporal } from './shared/temporal';
+import { withCalendarFields } from './shared/calendarFields';
 import { quarterOfMonth } from './shared/quarter';
 
 /**
@@ -23,6 +23,5 @@ import { quarterOfMonth } from './shared/quarter';
 export function getQuarter(
   input: Temporal.Instant | Temporal.ZonedDateTime | Temporal.PlainDate
 ): 1 | 2 | 3 | 4 {
-  const month = isPlainDate(input) ? input.month : normalizeTemporalInput(input).month;
-  return quarterOfMonth(month);
+  return quarterOfMonth(withCalendarFields(input).month);
 }

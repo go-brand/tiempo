@@ -19,6 +19,7 @@
   <url><loc>https://tiempo.gobrand.app/guides/store-dates-in-a-database</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/guides/temporal-in-fullstack-typescript</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/guides/business-days-with-holidays</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://tiempo.gobrand.app/blog/tiempo-4</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/blog/temporal-in-node-26</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/blog/tiempo-3-2</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/docs/conversion/to-instant</loc></url>
@@ -135,8 +136,9 @@
   <url><loc>https://tiempo.gobrand.app/docs/intervals/each-minute-of-interval</loc></url>
   <url><loc>https://tiempo.gobrand.app/docs/intervals/interval-to-duration</loc></url>
   <url><loc>https://tiempo.gobrand.app/docs/utilities/get-quarter</loc></url>
+  <url><loc>https://tiempo.gobrand.app/docs/utilities/get-week</loc></url>
   <url><loc>https://tiempo.gobrand.app/docs/utilities/browser-timezone</loc></url>
-  <url><loc>https://tiempo.gobrand.app/blog</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://tiempo.gobrand.app/blog</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tiempo.gobrand.app/llms.txt</loc></url>
   <url><loc>https://tiempo.gobrand.app/.well-known/agent-skills/index.json</loc></url>
 </urlset>
