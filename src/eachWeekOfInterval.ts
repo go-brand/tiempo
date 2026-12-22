@@ -104,21 +104,12 @@ export function eachWeekOfInterval(
   const endZoned = normalizeTemporalInput(interval.end);
   if (startZoned.epochNanoseconds > endZoned.epochNanoseconds) return [];
 
-  const startOfFirstWeek = startZoned
-    .subtract({ days: daysIntoWeek(startZoned.dayOfWeek, options) })
-    .startOfDay();
-  const endInTimezone = endZoned.withTimeZone(startZoned.timeZoneId);
-  const startOfLastWeek = endInTimezone
-    .subtract({ days: daysIntoWeek(endInTimezone.dayOfWeek, options) })
-    .startOfDay();
-
-  const weeks: Temporal.ZonedDateTime[] = [];
-  let current = startOfFirstWeek;
-
-  while (current.epochNanoseconds <= startOfLastWeek.epochNanoseconds) {
-    weeks.push(current);
-    current = current.add({ weeks: 1 });
-  }
-
-  return weeks;
+  const timezone = startZoned.timeZoneId;
+  return eachWeekOfInterval(
+    {
+      start: startZoned.toPlainDate(),
+      end: endZoned.withTimeZone(timezone).toPlainDate()
+    },
+    options
+  ).map((weekStart) => weekStart.toZonedDateTime(timezone));
 }

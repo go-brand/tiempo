@@ -101,7 +101,8 @@ export function intlFormatDistance(
   const zoned2 = normalizeTemporalInput(earlierDate);
 
   // Determine unit if not specified
-  let unit = options?.unit;
+  // SAFETY: Intl's plural units are its singular units plus a final "s".
+  let unit = options?.unit?.replace(/s$/, '') as Intl.RelativeTimeFormatUnitSingular | undefined;
   if (!unit) {
     const absSeconds = Math.abs(differenceInSeconds(zoned1, zoned2));
     const absMinutes = Math.abs(differenceInMinutes(zoned1, zoned2));
@@ -156,9 +157,6 @@ export function intlFormatDistance(
     case 'year':
       value = Math.round(differenceInYears(zoned1, zoned2, { fractional: true }));
       break;
-    default:
-      // For any other unit type, try to use it directly
-      value = Math.round(differenceInSeconds(zoned1, zoned2));
   }
 
   // Format using Intl.RelativeTimeFormat

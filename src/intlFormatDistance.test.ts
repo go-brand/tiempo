@@ -161,6 +161,19 @@ describe('intlFormatDistance', () => {
     });
   });
 
+  it.each(['second', 'minute', 'hour', 'day', 'week', 'month', 'quarter', 'year'] as const)(
+    'reads the plural of %s as the same unit',
+    (unit) => {
+      const earlier = Temporal.Instant.from('2024-01-01T00:00:00Z');
+      const later = Temporal.Instant.from('2026-03-15T06:07:08Z');
+      const options = { locale: 'en', numeric: 'always' } as const;
+
+      expect(intlFormatDistance(later, earlier, { ...options, unit: `${unit}s` })).toBe(
+        intlFormatDistance(later, earlier, { ...options, unit })
+      );
+    }
+  );
+
   describe('locale option', () => {
     it('formats in Spanish when locale is "es"', () => {
       const earlier = Temporal.Instant.from('2024-01-01T10:00:00Z');
