@@ -188,11 +188,6 @@ Each row combines a function's overloads. For the exact input → output pairs a
 |----------|:-------:|:-----:|:---------:|:---------:|----------|---------|
 | `browserTimezone` | · | · | · | · | · | `IANATimezone` |
 | `getQuarter` | ✅ | ✅ | ✅ | · | · | `1 \| 2 \| 3 \| 4` |
-
-## Other
-
-| Function | Instant | Zoned | PlainDate | PlainTime | Other in | Returns |
-|----------|:-------:|:-----:|:---------:|:---------:|----------|---------|
 | `getWeek` | ✅ | ✅ | ✅ | · | · | `number` |
 
 ## Callable signatures
