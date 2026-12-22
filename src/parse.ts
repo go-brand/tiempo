@@ -1,5 +1,6 @@
 import { Temporal } from './shared/temporal';
 import { consumeToken } from './shared/formatTokens';
+import { intlPart } from './shared/intlPart';
 import type { Timezone } from './types';
 
 /** Options for `parse`. */
@@ -311,27 +312,13 @@ function normalizeOffset(offset: string): string {
 }
 
 // Names come from Intl exactly as format writes them, so what format writes, parse reads.
-function intlPart(
-  locale: string,
-  options: Intl.DateTimeFormatOptions,
-  type: Intl.DateTimeFormatPartTypes,
-  date: Temporal.PlainDateTime
-): string {
-  const epochMilliseconds = date.toZonedDateTime('UTC').epochMilliseconds;
-  return (
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' })
-      .formatToParts(epochMilliseconds)
-      .find((part) => part.type === type)?.value ?? ''
-  );
-}
-
 function monthNames(locale: string, style: 'long' | 'short'): string[] {
   return Array.from({ length: 12 }, (_, index) =>
     intlPart(
-      locale,
-      { month: style },
+      Temporal.ZonedDateTime.from({ year: 2000, month: index + 1, day: 15, timeZone: 'UTC' }),
       'month',
-      Temporal.PlainDateTime.from({ year: 2000, month: index + 1, day: 15 })
+      { month: style },
+      locale
     )
   );
 }
@@ -340,10 +327,10 @@ function weekdayNames(locale: string, style: 'long' | 'short'): string[] {
   // 3 January 2000 was a Monday.
   return Array.from({ length: 7 }, (_, index) =>
     intlPart(
-      locale,
-      { weekday: style },
+      Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 3 + index, timeZone: 'UTC' }),
       'weekday',
-      Temporal.PlainDateTime.from({ year: 2000, month: 1, day: 3 + index })
+      { weekday: style },
+      locale
     )
   );
 }
@@ -351,10 +338,10 @@ function weekdayNames(locale: string, style: 'long' | 'short'): string[] {
 function dayPeriods(locale: string): [am: string, pm: string] {
   const at = (hour: number) =>
     intlPart(
-      locale,
-      { hour: 'numeric', hour12: true },
+      Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 3, hour, timeZone: 'UTC' }),
       'dayPeriod',
-      Temporal.PlainDateTime.from({ year: 2000, month: 1, day: 3, hour })
+      { hour: 'numeric', hour12: true },
+      locale
     );
   return [at(9), at(15)];
 }

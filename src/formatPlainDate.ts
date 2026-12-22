@@ -1,4 +1,5 @@
-import { Temporal } from './shared/temporal';
+import type { Temporal } from './shared/temporal';
+import { intlPart } from './shared/intlPart';
 
 /** Options for `formatPlainDate`, and for `format` with a PlainDate. */
 export interface FormatPlainDateOptions {
@@ -230,21 +231,11 @@ function formatToken(token: string, date: Temporal.PlainDate, locale: string): s
 
 function formatPart(
   date: Temporal.PlainDate,
-  part: 'era' | 'year' | 'month' | 'weekday' | 'day',
-  style: 'narrow' | 'short' | 'long' | 'numeric' | '2-digit',
+  part: 'era' | 'month' | 'weekday',
+  style: 'narrow' | 'short' | 'long',
   locale: string
 ): string {
-  const options: Intl.DateTimeFormatOptions = {
-    [part]: style,
-    timeZone: 'UTC',
-    calendar: date.calendarId === 'iso8601' ? undefined : date.calendarId
-  };
-
-  return (
-    new Intl.DateTimeFormat(locale, options)
-      .formatToParts(date.toZonedDateTime('UTC').epochMilliseconds)
-      .find((value) => value.type === part)?.value ?? ''
-  );
+  return intlPart(date.toZonedDateTime('UTC'), part, { [part]: style }, locale);
 }
 
 function getOrdinalSuffix(num: number): string {
