@@ -1,5 +1,5 @@
 // Tell IndexNow search engines (Bing, Yandex, Seznam, Naver) that the site's pages changed.
-// Runs after `wrangler deploy`; the key file in public/ proves we own the host.
+// Runs after `cf deploy`; the key file in public/ proves we own the host.
 import { readFileSync } from 'node:fs';
 
 const HOST = 'tiempo.gobrand.app';

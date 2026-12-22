@@ -4,12 +4,10 @@
   "type": "module",
   "sideEffects": false,
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "start": "node .output/server/index.mjs",
-    "deploy": "pnpm build && wrangler deploy && node scripts/indexnow.mjs",
-    "cf-typegen": "wrangler types",
-    "types:check": "fumadocs-mdx && tsc --noEmit",
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy && node scripts/indexnow.mjs",
+    "types:check": "cf workers types && fumadocs-mdx && tsc --noEmit",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
@@ -25,16 +23,16 @@
     "vite": "7.3.8"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.2",
+    "@cloudflare/vite-plugin": "2.0.3",
     "@tailwindcss/vite": "4.1.18",
     "@types/node": "25.0.10",
     "@types/react": "19.2.9",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.2",
+    "cf": "1.1.0",
     "tailwindcss": "4.1.18",
     "typescript": "5.9.3",
     "vite-tsconfig-paths": "6.0.4",
-    "wrangler": "4.171.0",
     "zod": "4.6.7"
   }
 }
