@@ -208,6 +208,26 @@ describe('eachWeekOfInterval', () => {
     });
   });
 
+  it.each([
+    ['America/Santiago', '2025-09-01', '2025-09-23'],
+    ['Asia/Beirut', '2025-03-25', '2025-04-15'],
+    ['America/Havana', '2025-03-03', '2025-03-25'],
+    ['Pacific/Apia', '2011-12-20', '2012-01-15']
+  ])('lists the same weeks as PlainDate when midnight is skipped in %s', (zone, from, to) => {
+    const start = Temporal.PlainDate.from(from);
+    const end = Temporal.PlainDate.from(to);
+    for (const weekStartsOn of [1, 2, 3, 4, 5, 6, 7] as const) {
+      const weeks = eachWeekOfInterval(
+        { start: start.toZonedDateTime(zone), end: end.toZonedDateTime(zone) },
+        { weekStartsOn }
+      );
+      const expected = eachWeekOfInterval({ start, end }, { weekStartsOn }).map((week) =>
+        week.toZonedDateTime(zone).toString()
+      );
+      expect(weeks.map(String)).toEqual(expected);
+    }
+  });
+
   describe('with mixed types', () => {
     it('handles ZonedDateTime start with Instant end', () => {
       const start = Temporal.ZonedDateTime.from('2025-01-06T10:00:00-05:00[America/New_York]');
