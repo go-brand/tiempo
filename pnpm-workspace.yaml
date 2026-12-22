@@ -15,4 +15,4 @@ overrides:
   postcss: 8.5.32
   rollup: 4.60.4
   source-map-js: 1.2.2
-  vite: 7.3.7
+  vite: 7.3.8

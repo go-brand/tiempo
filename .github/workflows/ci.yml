@@ -56,6 +56,41 @@ jobs:
       - name: Test installed package
         run: pnpm smoke:tarball
 
+  website:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: www
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: 'pnpm'
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            www/pnpm-lock.yaml
+
+      - name: Install library dependencies (the site's type check imports them)
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - name: Install website dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm types:check
+
+      - name: Build
+        run: pnpm build
+
   publish:
     needs: test
     runs-on: ubuntu-latest
