@@ -1,6 +1,6 @@
 # isSameMonth
 
-Returns `true` when both timestamps fall in the same month of the same year. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
+Returns `true` when both values fall in the same month of the same year. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
 
 ## Signature
 
@@ -9,14 +9,18 @@ function isSameMonth(
   date1: Temporal.Instant | Temporal.ZonedDateTime,
   date2: Temporal.Instant | Temporal.ZonedDateTime
 ): boolean;
+function isSameMonth(
+  date1: Temporal.PlainDate,
+  date2: Temporal.PlainDate
+): boolean;
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `date1` | `Instant \| ZonedDateTime` | The first timestamp |
-| `date2` | `Instant \| ZonedDateTime` | The second timestamp |
+| `date1` | `Instant \| ZonedDateTime`, or `PlainDate` | The first value |
+| `date2` | Same kind as `date1` | The second value |
 
 ## Returns
 
@@ -35,3 +39,7 @@ const statementStart = Temporal.ZonedDateTime.from('2026-01-01T00:00:00-05:00[Am
 isSameMonth(payment, statementStart); // true (both January in New York)
 isSameMonth(payment.toInstant(), statementStart.toInstant()); // false (the payment is February 1 in UTC)
 ```
+
+## Good to know
+
+- PlainDates need no timezone. Mixing a PlainDate with a timestamp is a TypeScript error and throws a `TypeError`.

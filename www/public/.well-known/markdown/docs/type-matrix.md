@@ -112,17 +112,17 @@ Each row combines a function's overloads. For the exact input → output pairs a
 | `isPlainTimeAfter` | · | · | · | ✅ | · | `boolean` |
 | `isPlainTimeBefore` | · | · | · | ✅ | · | `boolean` |
 | `isPlainTimeEqual` | · | · | · | ✅ | · | `boolean` |
-| `isSameDay` | ✅ | ✅ | · | · | · | `boolean` |
+| `isSameDay` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isSameHour` | ✅ | ✅ | · | · | · | `boolean` |
 | `isSameMicrosecond` | ✅ | ✅ | · | · | · | `boolean` |
 | `isSameMillisecond` | ✅ | ✅ | · | · | · | `boolean` |
 | `isSameMinute` | ✅ | ✅ | · | · | · | `boolean` |
-| `isSameMonth` | ✅ | ✅ | · | · | · | `boolean` |
+| `isSameMonth` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isSameNanosecond` | ✅ | ✅ | · | · | · | `boolean` |
 | `isSameQuarter` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isSameSecond` | ✅ | ✅ | · | · | · | `boolean` |
-| `isSameWeek` | ✅ | ✅ | · | · | · | `boolean` |
-| `isSameYear` | ✅ | ✅ | · | · | · | `boolean` |
+| `isSameWeek` | ✅ | ✅ | ✅ | · | · | `boolean` |
+| `isSameYear` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isToday` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isTomorrow` | ✅ | ✅ | ✅ | · | · | `boolean` |
 | `isWithinInterval` | ✅ | ✅ | ✅ | ✅ | · | `boolean` |
@@ -188,6 +188,7 @@ Each row combines a function's overloads. For the exact input → output pairs a
 |----------|:-------:|:-----:|:---------:|:---------:|----------|---------|
 | `browserTimezone` | · | · | · | · | · | `IANATimezone` |
 | `getQuarter` | ✅ | ✅ | ✅ | · | · | `1 \| 2 \| 3 \| 4` |
+| `getWeek` | ✅ | ✅ | ✅ | · | · | `number` |
 
 ## Callable signatures
 
@@ -540,6 +541,12 @@ formatPlainDate(date: PlainDate, formatStr: string, options?: FormatPlainDateOpt
 getQuarter(input: Instant | ZonedDateTime | PlainDate): 1 | 2 | 3 | 4
 ```
 
+### getWeek
+
+```ts
+getWeek(input: Instant | ZonedDateTime | PlainDate, options?: GetWeekOptions): number
+```
+
 ### intervalToDuration
 
 ```ts
@@ -630,6 +637,7 @@ isPlainTimeEqual(time1: PlainTime, time2: PlainTime): boolean
 
 ```ts
 isSameDay(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime): boolean
+isSameDay(date1: PlainDate, date2: PlainDate): boolean
 ```
 
 ### isSameHour
@@ -660,6 +668,7 @@ isSameMinute(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime): bo
 
 ```ts
 isSameMonth(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime): boolean
+isSameMonth(date1: PlainDate, date2: PlainDate): boolean
 ```
 
 ### isSameNanosecond
@@ -685,12 +694,14 @@ isSameSecond(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime): bo
 
 ```ts
 isSameWeek(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime, options?: WeekOptions): boolean
+isSameWeek(date1: PlainDate, date2: PlainDate, options?: WeekOptions): boolean
 ```
 
 ### isSameYear
 
 ```ts
 isSameYear(date1: Instant | ZonedDateTime, date2: Instant | ZonedDateTime): boolean
+isSameYear(date1: PlainDate, date2: PlainDate): boolean
 ```
 
 ### isToday

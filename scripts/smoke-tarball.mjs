@@ -100,7 +100,7 @@ try {
     metafile: true
   });
   const polyfillInputs = Object.keys(nativeBundle.metafile.inputs).filter((file) =>
-    file.includes('@js-temporal')
+    file.includes('temporal-polyfill')
   );
   assert.equal(polyfillInputs.length, 0, '@gobrand/tiempo/native must not bundle the polyfill');
   if ('Temporal' in globalThis) {

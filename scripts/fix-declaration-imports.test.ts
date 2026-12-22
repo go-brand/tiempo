@@ -20,7 +20,7 @@ describe('rewriteDeclarationImports', () => {
 
   it('leaves packages and existing extensions unchanged', () => {
     const declaration = [
-      'import type { Temporal } from "@js-temporal/polyfill";',
+      'import type { Temporal } from "temporal-polyfill/full";',
       'export { toInstant } from "./toInstant.js";',
       'import data from "./data.json";'
     ].join('\n');

@@ -41,11 +41,11 @@ format(due, 'MMMM d, yyyy'); // "June 30, 2026"
 
 ## tRPC with SuperJSON
 
-If you use tRPC with `superjson`, register custom serializers once in a shared file imported by both client and server. Use `Symbol.toStringTag` (not `instanceof`) so both native `Temporal` and `@js-temporal/polyfill` values serialize cleanly:
+If you use tRPC with `superjson`, register custom serializers once in a shared file imported by both client and server. Use `Symbol.toStringTag` (not `instanceof`) so built-in and polyfill `Temporal` values both serialize cleanly:
 
 ```ts
 import SuperJSON from 'superjson';
-import { Temporal } from '@js-temporal/polyfill'; // or globalThis.Temporal on Node 26+
+import { Temporal } from '@gobrand/tiempo';
 
 const tag = (v: unknown) =>
   typeof v === 'object' && v !== null

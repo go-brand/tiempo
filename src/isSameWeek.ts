@@ -1,5 +1,6 @@
 import type { Temporal } from './shared/temporal';
-import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
+import { assertSameDomain } from './shared/compare';
+import { calendarDate, type Dated } from './shared/calendarFields';
 import { daysIntoWeek, type WeekOptions } from './shared/week';
 
 /**
@@ -10,8 +11,11 @@ import { daysIntoWeek, type WeekOptions } from './shared/week';
  * timezone is preserved. Convert to a common timezone before calling if
  * you need to compare from a specific perspective.
  *
- * @param date1 - First datetime (Instant or ZonedDateTime)
- * @param date2 - Second datetime (Instant or ZonedDateTime)
+ * PlainDate inputs are compared as they are, with no timezone. Mixing a PlainDate with a
+ * timestamp throws a TypeError.
+ *
+ * @param date1 - First datetime (Instant or ZonedDateTime) or PlainDate
+ * @param date2 - Second value, of the same kind
  * @param options - `weekStartsOn`: 1 = Monday (default) … 7 = Sunday
  * @returns true if both dates are in the same week, false otherwise
  *
@@ -83,11 +87,18 @@ export function isSameWeek(
   date1: Temporal.Instant | Temporal.ZonedDateTime,
   date2: Temporal.Instant | Temporal.ZonedDateTime,
   options?: WeekOptions
-): boolean {
-  const zoned1 = normalizeTemporalInput(date1);
-  const zoned2 = normalizeTemporalInput(date2);
-  const start1 = zoned1.toPlainDate().subtract({ days: daysIntoWeek(zoned1.dayOfWeek, options) });
-  const start2 = zoned2.toPlainDate().subtract({ days: daysIntoWeek(zoned2.dayOfWeek, options) });
-
-  return start1.toString() === start2.withCalendar(start1.calendarId).toString();
+): boolean;
+/** Returns true if two PlainDates fall in the same week. */
+export function isSameWeek(
+  date1: Temporal.PlainDate,
+  date2: Temporal.PlainDate,
+  options?: WeekOptions
+): boolean;
+export function isSameWeek(date1: Dated, date2: Dated, options?: WeekOptions): boolean {
+  assertSameDomain(date1, date2);
+  const [start1, start2] = [date1, date2].map((value) => {
+    const date = calendarDate(value).withCalendar('iso8601');
+    return date.subtract({ days: daysIntoWeek(date.dayOfWeek, options) }).toString();
+  });
+  return start1 === start2;
 }

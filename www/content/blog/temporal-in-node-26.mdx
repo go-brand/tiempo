@@ -47,7 +47,7 @@ The polyfill is a complete implementation of Temporal, including timezone and ca
 
 On a server this rarely matters. In a browser bundle it does, and it is the cost of running everywhere today. As native support spreads, the polyfill becomes something only older runtimes need.
 
-**Update, tiempo 3.3:** if every runtime you target has `Temporal`, import from `@gobrand/tiempo/native` to leave the polyfill out. See [Installation](/docs/installation#native-entry-gobrandtiemponative) for current sizes.
+**Update, December 2026:** the sizes above are for tiempo 3. [tiempo 4](/blog/tiempo-4) uses the built-in `Temporal` when there is one and a smaller polyfill, so `format` alone is 2 kB. It also exports `Temporal`, so you no longer import the polyfill yourself.
 
 ## What to do now
 

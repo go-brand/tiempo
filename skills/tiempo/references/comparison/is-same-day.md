@@ -1,6 +1,6 @@
 # isSameDay
 
-Returns `true` when both timestamps fall on the same calendar day. Each value is read in its own timezone, with Instants in UTC, so convert both to the viewer's timezone when that is the day you mean.
+Returns `true` when both values fall on the same calendar day. Each value is read in its own timezone, with Instants in UTC, so convert both to the viewer's timezone when that is the day you mean.
 
 ## Signature
 
@@ -9,14 +9,18 @@ function isSameDay(
   date1: Temporal.Instant | Temporal.ZonedDateTime,
   date2: Temporal.Instant | Temporal.ZonedDateTime
 ): boolean;
+function isSameDay(
+  date1: Temporal.PlainDate,
+  date2: Temporal.PlainDate
+): boolean;
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `date1` | `Instant \| ZonedDateTime` | The first timestamp |
-| `date2` | `Instant \| ZonedDateTime` | The second timestamp |
+| `date1` | `Instant \| ZonedDateTime`, or `PlainDate` | The first value |
+| `date2` | Same kind as `date1` | The second value |
 
 ## Returns
 
@@ -52,5 +56,5 @@ isSameDay(customer, toZonedTime(agent, 'America/New_York')); // true
 
 ## Good to know
 
-- Only timestamps are accepted. For two PlainDates, use [isEqual](https://tiempo.gobrand.app/docs/comparison/is-equal).
+- PlainDates need no timezone. Mixing a PlainDate with a timestamp is a TypeScript error and throws a `TypeError`.
 - To check against the current day, use [isToday](https://tiempo.gobrand.app/docs/comparison/is-today), which takes the timezone as an argument.

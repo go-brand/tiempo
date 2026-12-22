@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { Temporal as Poly } from '@js-temporal/polyfill';
+import { Temporal as LegacyPolyfill } from '@js-temporal/polyfill';
 import { Temporal, isInstant, isZonedDateTime, isPlainDate } from './temporal';
+
+// SAFETY: the old polyfill has the same runtime API; only its published types differ.
+const Poly = LegacyPolyfill as unknown as typeof Temporal;
 
 describe('temporal accessor', () => {
   it('resolves a usable Temporal implementation', () => {

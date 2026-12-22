@@ -1,15 +1,11 @@
-import type { Temporal as PolyfillTemporal } from '@js-temporal/polyfill';
+import type { Temporal as TemporalTypes } from 'temporal-polyfill/full';
 
 /**
  * @internal
- * Stand-in for `@js-temporal/polyfill` in the `@gobrand/tiempo/native` build.
- *
- * The native build aliases the polyfill import in `shared/temporal.ts` to this
- * module (see `scripts/build.ts`), so the runtime's built-in `Temporal` is used and
- * no polyfill code is bundled. Types still come from the polyfill: they describe
- * the same API and are erased at build time.
+ * Stand-in for `temporal-polyfill/full` in the `@gobrand/tiempo/native` build (see
+ * `scripts/build.ts`), so no polyfill code is bundled.
  */
-const runtime = (globalThis as { Temporal?: typeof PolyfillTemporal }).Temporal;
+const runtime = (globalThis as { Temporal?: typeof TemporalTypes }).Temporal;
 
 if (!runtime) {
   throw new TypeError(
@@ -17,4 +13,4 @@ if (!runtime) {
   );
 }
 
-export const Temporal: typeof PolyfillTemporal = runtime;
+export const Temporal: typeof TemporalTypes = runtime;

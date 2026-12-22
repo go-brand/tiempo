@@ -1,3 +1,4 @@
+export { Temporal } from './shared/temporal';
 export { toZonedTime } from './toZonedTime';
 export { toPlainTime } from './toPlainTime';
 export { toPlainDate } from './toPlainDate';
@@ -54,6 +55,7 @@ export { endOfQuarter } from './endOfQuarter';
 export { addQuarters } from './addQuarters';
 export { subQuarters } from './subQuarters';
 export { getQuarter } from './getQuarter';
+export { getWeek, type GetWeekOptions } from './getWeek';
 export { isSameQuarter } from './isSameQuarter';
 export { differenceInQuarters } from './differenceInQuarters';
 export { eachQuarterOfInterval } from './eachQuarterOfInterval';

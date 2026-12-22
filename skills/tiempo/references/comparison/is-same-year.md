@@ -1,6 +1,6 @@
 # isSameYear
 
-Returns `true` when both timestamps fall in the same calendar year. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
+Returns `true` when both values fall in the same calendar year. Like [isSameDay](https://tiempo.gobrand.app/docs/comparison/is-same-day), each value is read in its own timezone, with Instants in UTC.
 
 ## Signature
 
@@ -9,14 +9,18 @@ function isSameYear(
   date1: Temporal.Instant | Temporal.ZonedDateTime,
   date2: Temporal.Instant | Temporal.ZonedDateTime
 ): boolean;
+function isSameYear(
+  date1: Temporal.PlainDate,
+  date2: Temporal.PlainDate
+): boolean;
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `date1` | `Instant \| ZonedDateTime` | The first timestamp |
-| `date2` | `Instant \| ZonedDateTime` | The second timestamp |
+| `date1` | `Instant \| ZonedDateTime`, or `PlainDate` | The first value |
+| `date2` | Same kind as `date1` | The second value |
 
 ## Returns
 
@@ -35,3 +39,7 @@ const taxYearStart = Temporal.ZonedDateTime.from('2026-01-01T00:00:00-08:00[Amer
 isSameYear(donation, taxYearStart); // true (2026 in Los Angeles)
 isSameYear(donation.toInstant(), taxYearStart.toInstant()); // false (2027 in UTC)
 ```
+
+## Good to know
+
+- PlainDates need no timezone. Mixing a PlainDate with a timestamp is a TypeScript error and throws a `TypeError`.

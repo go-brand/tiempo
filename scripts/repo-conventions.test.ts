@@ -68,8 +68,8 @@ describe('library source', () => {
     if (file !== 'src/shared/temporal.ts') {
       expect(
         source,
-        `${file} imports the polyfill at runtime. The native build only swaps the import in src/shared/temporal.ts. Fix: import { Temporal } from shared/temporal, or use \`import type\`.`
-      ).not.toMatch(/^import\s+(?!type\b)[^;]*from '@js-temporal\/polyfill'/m);
+        `${file} imports the polyfill at runtime. Every value must come from one implementation. Fix: import { Temporal } from shared/temporal, or use \`import type\`.`
+      ).not.toMatch(/^import\s+(?!type\b)[^;]*from 'temporal-polyfill/m);
     }
     expect(
       source.match(/instanceof\s+(?!Date\b)\w+/g) ?? [],

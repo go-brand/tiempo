@@ -83,6 +83,6 @@ It can be tomorrow in Tokyo and still today in New York, so these functions take
 
 ## Native Temporal and the polyfill
 
-Values from your runtime's built-in `Temporal` and from `@js-temporal/polyfill` both work, and can be mixed. Avoid `instanceof` checks on results.
+Import `Temporal` from `@gobrand/tiempo` to use the same implementation as tiempo: the built-in one where it exists, and a polyfill elsewhere. Values from another polyfill work too, and can be mixed. Avoid `instanceof` checks on results.
 
 Every input and return type is in the [type matrix](https://tiempo.gobrand.app/docs/type-matrix).

@@ -20,8 +20,7 @@ An ISO timestamp with an offset already identifies an instant. An offset alone d
 ## Calendar Dates and Local Appointments
 
 ```ts
-import { Temporal } from '@js-temporal/polyfill';
-import { toPlainDate, toIso } from '@gobrand/tiempo';
+import { Temporal, toPlainDate, toIso } from '@gobrand/tiempo';
 
 const birthday = toPlainDate('1990-06-15');
 const storedBirthday = birthday.toString(); // "1990-06-15"
