@@ -163,6 +163,16 @@ describe('parse', () => {
       );
     });
 
+    it('rejects AM/PM that contradicts the hour', () => {
+      const read = (text: string, pattern: string) => parse(text, pattern, { timeZone: 'UTC' });
+      expect(() => read('2025-01-20 02:00 PM', 'yyyy-MM-dd HH:mm a')).toThrow(/hour 2 is not PM/);
+      expect(() => read('2025-01-20 14:00 AM', 'yyyy-MM-dd HH:mm a')).toThrow(/hour 14 is not AM/);
+      expect(() => read('2025-01-20 14 (3 PM)', 'yyyy-MM-dd HH (h a)')).toThrow(/hour 14 is not 3/);
+      expect(read('2025-01-20 14:00 PM', 'yyyy-MM-dd HH:mm a').hour).toBe(14);
+      expect(read('2025-01-20 00:30 AM', 'yyyy-MM-dd HH:mm a').hour).toBe(0);
+      expect(read('2025-01-20 14 (2 PM)', 'yyyy-MM-dd HH (h a)').hour).toBe(14);
+    });
+
     it('requires a timezone for time and offset fields', () => {
       expect(() => {
         // @ts-expect-error without a timeZone the result is a PlainDate

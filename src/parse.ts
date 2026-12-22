@@ -119,6 +119,12 @@ export function parse(
   }
   const hour =
     fields.hour ?? (fields.hour12 === undefined ? 0 : (fields.hour12 % 12) + (fields.pm ? 12 : 0));
+  if (fields.pm !== undefined && fields.pm !== hour >= 12) {
+    throw fail(`hour ${hour} is not ${fields.pm ? 'PM' : 'AM'}`);
+  }
+  if (fields.hour12 !== undefined && fields.hour12 % 12 !== hour % 12) {
+    throw fail(`hour ${hour} is not ${fields.hour12} on a 12-hour clock`);
+  }
   const dateTime = Temporal.PlainDateTime.from(
     {
       year: date.year,
