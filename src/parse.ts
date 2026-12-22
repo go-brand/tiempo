@@ -45,7 +45,8 @@ interface Fields {
  * @param pattern - The pattern the text is written in, such as `dd/MM/yyyy`
  * @param options - `timeZone` for patterns with a time; `locale` for names (default 'en-US')
  * @returns PlainDate without a timeZone; ZonedDateTime with one
- * @throws RangeError if the text does not match the pattern or names an impossible date
+ * @throws RangeError if the text does not match the pattern, names an impossible date, or has
+ *   AM/PM that contradicts its 24-hour hour
  * @throws TypeError if the pattern has time fields but no timeZone is given
  *
  * @example

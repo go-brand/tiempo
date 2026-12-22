@@ -32,7 +32,7 @@ function parse(
 - Without `timeZone`: a `Temporal.PlainDate`. The pattern may only contain date fields.
 - With `timeZone`: a `Temporal.ZonedDateTime` in that timezone. A pattern without time fields gives the start of that day.
 
-Throws a `RangeError` when the text does not match the pattern or names a date or time that does not exist, such as 30 February. Throws a `TypeError` when the pattern has time fields but no `timeZone` is given.
+Throws a `RangeError` when the text does not match the pattern or names a date or time that does not exist, such as 30 February, or when AM/PM contradicts a 24-hour hour. Throws a `TypeError` when the pattern has time fields but no `timeZone` is given.
 
 ## Examples
 

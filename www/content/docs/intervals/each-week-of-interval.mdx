@@ -65,4 +65,5 @@ weeks.map(String); // ['2026-03-01', '2026-03-08', '2026-03-15', '2026-03-22']
 ## Good to know
 
 - `weekStartsOn` uses Temporal's numbering, so Sunday is 7, not 0 as in date-fns.
+- Each week starts at the first moment of its day. That is 01:00 rather than midnight when a clock change skips midnight, as on some Sundays in Santiago.
 - Mixing a PlainDate with an Instant or ZonedDateTime is a TypeScript error and throws a `TypeError`.

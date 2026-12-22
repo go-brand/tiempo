@@ -56,7 +56,7 @@ Works everywhere out of the box (Node.js 22+ and all modern browsers) — `@gobr
 
 ### Native entry (`@gobrand/tiempo/native`)
 
-Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `8.8 kB` for the full library):
+Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `9.5 kB` for the full library):
 
 ```typescript
 import { toZonedTime, addDays, format } from '@gobrand/tiempo/native';

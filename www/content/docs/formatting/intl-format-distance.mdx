@@ -27,7 +27,7 @@ function intlFormatDistance(
 |-----------|------|-------------|
 | `laterDate` | `Temporal.Instant \| Temporal.ZonedDateTime` | The moment to describe. If it is before `earlierDate`, the text is in the past. |
 | `earlierDate` | `Temporal.Instant \| Temporal.ZonedDateTime` | The moment to describe it from, usually now. |
-| `options.unit` | `Intl.RelativeTimeFormatUnit` | Force a unit, such as `'day'`. |
+| `options.unit` | `Intl.RelativeTimeFormatUnit` | Force a unit, such as `'day'`. Plurals such as `'days'` mean the same. |
 | `options.locale` | `string \| string[]` | Default: the runtime's locale. |
 | `options.localeMatcher` | `'best fit' \| 'lookup'` | Passed to `Intl.RelativeTimeFormat`. |
 | `options.numeric` | `'always' \| 'auto'` | `'auto'` (default) allows `tomorrow` and `yesterday`; `'always'` gives `in 1 day`. |

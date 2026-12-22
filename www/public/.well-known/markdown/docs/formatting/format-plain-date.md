@@ -47,4 +47,5 @@ formatPlainDate(toPlainDate('2026-08-14'), 'EEEE d MMMM yyyy', { locale: 'fr-FR'
 
 ## Good to know
 
+- Names follow the date's calendar, not the locale's: an ISO date in `fa-IR` gets Gregorian month names, matching the numbers. For another calendar, convert first, for example with `date.withCalendar('persian')`.
 - Time tokens are printed as is: `'HH:mm'` gives `"HH:mm"`.

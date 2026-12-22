@@ -12,6 +12,7 @@ import { normalizeTemporalInput } from './shared/normalizeTemporalInput.js';
 export interface IntlFormatDistanceOptions {
   /**
    * The unit to force formatting in. If not specified, the unit will be automatically selected.
+   * Singular and plural names (`day`, `days`) mean the same.
    */
   unit?: Intl.RelativeTimeFormatUnit;
   /**

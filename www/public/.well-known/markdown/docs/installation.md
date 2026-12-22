@@ -13,7 +13,11 @@ tiempo runs on Node.js 22+ and in modern browsers. TypeScript is optional; if yo
 tiempo depends on [`@js-temporal/polyfill`](https://github.com/js-temporal/temporal-polyfill), so it works whether or not your runtime has Temporal built in. You only need `Temporal` yourself when you create values directly, such as `Temporal.PlainDate.from('2026-03-15')`:
 
 - **Runtimes with built-in Temporal** (Node.js 26+, recent browsers): use the global `Temporal`.
-- **Everywhere else**: import it from the polyfill, which is already installed with tiempo.
+- **Everywhere else**: add the polyfill to your own dependencies and import it from there. tiempo installs its own copy, but pnpm does not let your code import a package you have not listed.
+
+```package-install
+@js-temporal/polyfill
+```
 
 ```ts
 import { Temporal } from '@js-temporal/polyfill';
@@ -25,7 +29,7 @@ The examples in these docs use `Temporal` without an import. tiempo accepts valu
 
 By default, `@gobrand/tiempo` includes `@js-temporal/polyfill` so your app works everywhere out of the box (Node.js 22+, Safari, older browsers) with zero setup.
 
-Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `8.8 kB` for the full library):
+Targeting Node.js 26+ or browsers with built-in `Temporal`? Import from `@gobrand/tiempo/native` to drop the polyfill completely — **under 1 kB gzip** per function (`0.56 kB` for `addDays` + `toInstant`, `2.1 kB` for `format`, `9.5 kB` for the full library):
 
 ```ts
 import { toZonedTime, addDays, format } from '@gobrand/tiempo/native';
