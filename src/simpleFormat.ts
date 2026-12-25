@@ -1,4 +1,4 @@
-import { Temporal, isInstant, isZonedDateTime } from './shared/temporal';
+import { Temporal, isInstant, isPlainDate, isZonedDateTime } from './shared/temporal';
 import type { Timezone } from './types';
 
 interface BaseOptions {
@@ -104,7 +104,9 @@ export function simpleFormat(
 
   // Format date part
   if (dateFormat) {
-    const currentYear = Temporal.Now.plainDateISO().year;
+    const currentYear = Temporal.Now.plainDateISO(
+      isPlainDate(input) ? timeZone : zdt.timeZoneId
+    ).year;
     const showYear =
       dateFormat === 'full' ? true : dateFormat === 'compact' ? false : zdt.year !== currentYear;
 
