@@ -1,4 +1,5 @@
 import { Temporal, isInstant, isPlainDate, isZonedDateTime } from './shared/temporal';
+import { dateTimeFormat } from './shared/cachedIntl';
 import type { Timezone } from './types';
 
 interface BaseOptions {
@@ -116,7 +117,7 @@ export function simpleFormat(
       year: showYear ? 'numeric' : undefined
     };
 
-    parts.push(zdt.toLocaleString(locale, dateOptions));
+    parts.push(localize(zdt, locale, dateOptions));
   }
 
   // Format time part
@@ -129,11 +130,22 @@ export function simpleFormat(
         minute: '2-digit',
         hour12: timeFormat === '12h'
       };
-      parts.push(zdt.toLocaleString(locale, timeOptions));
+      parts.push(localize(zdt, locale, timeOptions));
     }
   }
 
   return parts.join(', ');
+}
+
+function localize(
+  zdt: Temporal.ZonedDateTime,
+  locale: string,
+  options: Intl.DateTimeFormatOptions
+): string {
+  if (zdt.calendarId !== 'iso8601') return zdt.toLocaleString(locale, options);
+  return dateTimeFormat(locale, { ...options, timeZone: zdt.timeZoneId }).format(
+    zdt.epochMilliseconds
+  );
 }
 
 /**

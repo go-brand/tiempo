@@ -1,3 +1,4 @@
+import { cachedIntl } from './shared/cachedIntl';
 import { Temporal, isDuration } from './shared/temporal';
 
 /** Unit names accepted by `formatDuration`'s `format` option. */
@@ -48,6 +49,13 @@ type DurationFormatConstructor = new (
   locales?: string | string[],
   options?: Record<string, string | undefined>
 ) => DurationFormatInstance;
+
+// SAFETY: only adds a member that may be missing, and every use checks for it first.
+const intl = Intl as unknown as { DurationFormat?: DurationFormatConstructor };
+
+const durationFormat = cachedIntl(
+  (locale, options: Record<string, string | undefined>) => new intl.DurationFormat!(locale, options)
+);
 
 /**
  * Formats a `Temporal.Duration` or duration-like object as a localized, human-readable string
@@ -108,10 +116,8 @@ export function formatDuration(
 
   if (Object.keys(record).length === 0) return '';
 
-  const DurationFormat = (Intl as unknown as { DurationFormat?: DurationFormatConstructor })
-    .DurationFormat;
-  if (typeof DurationFormat === 'function') {
-    return new DurationFormat(locale, intlOptions).format(record);
+  if (typeof intl.DurationFormat === 'function') {
+    return durationFormat(locale, intlOptions).format(record);
   }
   return fallbackFormatDuration(record, locale, style, zero);
 }

@@ -6,8 +6,13 @@ import { differenceInMonths } from './differenceInMonths.js';
 import { differenceInSeconds } from './differenceInSeconds.js';
 import { differenceInWeeks } from './differenceInWeeks.js';
 import { differenceInYears } from './differenceInYears.js';
+import { cachedIntl } from './shared/cachedIntl.js';
 import { compare } from './shared/compare.js';
 import { normalizeTemporalInput } from './shared/normalizeTemporalInput.js';
+
+const relativeTimeFormat = cachedIntl(
+  (locale, options: Intl.RelativeTimeFormatOptions) => new Intl.RelativeTimeFormat(locale, options)
+);
 
 /** Options for `intlFormatDistance`. */
 export interface IntlFormatDistanceOptions {
@@ -207,7 +212,7 @@ function formatDistance(
   }
 
   // Format using Intl.RelativeTimeFormat
-  const formatter = new Intl.RelativeTimeFormat(options?.locale, {
+  const formatter = relativeTimeFormat(options?.locale, {
     localeMatcher: options?.localeMatcher,
     numeric: options?.numeric ?? 'auto',
     style: options?.style
