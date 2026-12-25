@@ -1,4 +1,4 @@
-import { Temporal } from './temporal';
+import type { Temporal } from './temporal';
 import { intlPart } from './intlPart';
 
 type MonthStyle = 'long' | 'short';

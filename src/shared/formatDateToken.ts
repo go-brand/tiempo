@@ -13,17 +13,17 @@ export function formatDateToken(
   locale: string,
   hasDay: boolean
 ): string | undefined {
-  const moment = isPlainDate(date) ? date.toZonedDateTime('UTC') : date;
+  const moment = () => (isPlainDate(date) ? date.toZonedDateTime('UTC') : date);
   switch (token) {
     // Era
     case 'GGGGG':
-      return formatPart(moment, 'era', 'narrow', locale);
+      return formatPart(moment(), 'era', 'narrow', locale);
     case 'GGGG':
-      return formatPart(moment, 'era', 'long', locale);
+      return formatPart(moment(), 'era', 'long', locale);
     case 'GGG':
     case 'GG':
     case 'G':
-      return formatPart(moment, 'era', 'short', locale);
+      return formatPart(moment(), 'era', 'short', locale);
 
     // Year
     case 'yyyy':
@@ -53,11 +53,11 @@ export function formatDateToken(
 
     // Month
     case 'MMMMM':
-      return formatPart(moment, 'month', 'narrow', locale);
+      return formatPart(moment(), 'month', 'narrow', locale);
     case 'MMMM':
-      return monthName(moment, 'long', locale, hasDay);
+      return monthName(moment(), 'long', locale, hasDay);
     case 'MMM':
-      return monthName(moment, 'short', locale, hasDay);
+      return monthName(moment(), 'short', locale, hasDay);
     case 'MM':
       return date.month.toString().padStart(2, '0');
     case 'Mo':
@@ -75,15 +75,15 @@ export function formatDateToken(
 
     // Day of week
     case 'EEEEEE':
-      return formatPart(moment, 'weekday', 'short', locale).slice(0, 2);
+      return formatPart(moment(), 'weekday', 'short', locale).slice(0, 2);
     case 'EEEEE':
-      return formatPart(moment, 'weekday', 'narrow', locale);
+      return formatPart(moment(), 'weekday', 'narrow', locale);
     case 'EEEE':
-      return formatPart(moment, 'weekday', 'long', locale);
+      return formatPart(moment(), 'weekday', 'long', locale);
     case 'EEE':
     case 'EE':
     case 'E':
-      return formatPart(moment, 'weekday', 'short', locale);
+      return formatPart(moment(), 'weekday', 'short', locale);
     default:
       return undefined;
   }

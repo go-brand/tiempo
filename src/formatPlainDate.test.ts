@@ -33,6 +33,11 @@ describe('formatPlainDate', () => {
       expect(formatPlainDate(testDate, 'EEE')).toBe('Mon');
       expect(formatPlainDate(testDate, 'EEEEE')).toBe('M');
     });
+
+    it('formats numeric tokens for the earliest PlainDate', () => {
+      const earliest = Temporal.PlainDate.from('-271821-04-19');
+      expect(formatPlainDate(earliest, 'd/M')).toBe('19/4');
+    });
   });
 
   describe('compound formats', () => {
