@@ -398,3 +398,39 @@ describe('intlFormatDistance', () => {
     });
   });
 });
+
+describe('intlFormatDistance with PlainDate', () => {
+  const today = Temporal.PlainDate.from('2026-03-10');
+  const en = { locale: 'en' } as const;
+
+  it.each([
+    [{ days: 0 }, 'today'],
+    [{ days: 1 }, 'tomorrow'],
+    [{ days: -1 }, 'yesterday'],
+    [{ days: 3 }, 'in 3 days'],
+    [{ days: 14 }, 'in 2 weeks'],
+    [{ months: 2 }, 'in 2 months'],
+    [{ years: -2 }, '2 years ago']
+  ])('describes %o as "%s"', (distance, expected) => {
+    expect(intlFormatDistance(today.add(distance), today, en)).toBe(expected);
+  });
+
+  it('honours unit, numeric, and locale', () => {
+    const due = today.add({ days: 14 });
+    expect(intlFormatDistance(due, today, { ...en, unit: 'days' })).toBe('in 14 days');
+    expect(intlFormatDistance(today, today, { ...en, numeric: 'always' })).toBe('in 0 days');
+    expect(intlFormatDistance(due, today, { locale: 'es' })).toBe('dentro de 2 semanas');
+  });
+
+  it('rejects units smaller than a day', () => {
+    expect(() => intlFormatDistance(today, today, { unit: 'hours' })).toThrow(RangeError);
+  });
+
+  it('rejects a PlainDate mixed with a timestamp', () => {
+    const instant = Temporal.Instant.from('2026-03-10T00:00:00Z');
+    // @ts-expect-error a PlainDate cannot be compared with an Instant
+    expect(() => intlFormatDistance(today, instant)).toThrow(TypeError);
+    // @ts-expect-error an Instant cannot be compared with a PlainDate
+    expect(() => intlFormatDistance(instant, today)).toThrow(TypeError);
+  });
+});

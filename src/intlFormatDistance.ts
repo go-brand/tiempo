@@ -1,4 +1,4 @@
-import type { Temporal } from './shared/temporal';
+import { type Temporal, isPlainDate } from './shared/temporal';
 import { differenceInDays } from './differenceInDays.js';
 import { differenceInHours } from './differenceInHours.js';
 import { differenceInMinutes } from './differenceInMinutes.js';
@@ -6,6 +6,7 @@ import { differenceInMonths } from './differenceInMonths.js';
 import { differenceInSeconds } from './differenceInSeconds.js';
 import { differenceInWeeks } from './differenceInWeeks.js';
 import { differenceInYears } from './differenceInYears.js';
+import { compare } from './shared/compare.js';
 import { normalizeTemporalInput } from './shared/normalizeTemporalInput.js';
 
 /** Options for `intlFormatDistance`. */
@@ -97,13 +98,58 @@ export function intlFormatDistance(
   laterDate: Temporal.Instant | Temporal.ZonedDateTime,
   earlierDate: Temporal.Instant | Temporal.ZonedDateTime,
   options?: IntlFormatDistanceOptions
+): string;
+/**
+ * Formats the distance between two PlainDates, in days or larger units. The same date is "today".
+ */
+export function intlFormatDistance(
+  laterDate: Temporal.PlainDate,
+  earlierDate: Temporal.PlainDate,
+  options?: IntlFormatDistanceOptions
+): string;
+export function intlFormatDistance(
+  laterDate: Temporal.Instant | Temporal.ZonedDateTime | Temporal.PlainDate,
+  earlierDate: Temporal.Instant | Temporal.ZonedDateTime | Temporal.PlainDate,
+  options?: IntlFormatDistanceOptions
 ): string {
-  const zoned1 = normalizeTemporalInput(laterDate);
-  const zoned2 = normalizeTemporalInput(earlierDate);
+  if (isPlainDate(laterDate) || isPlainDate(earlierDate)) {
+    if (!isPlainDate(laterDate) || !isPlainDate(earlierDate)) {
+      throw new TypeError('PlainDate distances require two PlainDate values');
+    }
+    const unit = singularUnit(options?.unit);
+    if (unit === 'hour' || unit === 'minute' || unit === 'second') {
+      throw new RangeError(`PlainDate has no time, so its distance cannot be in ${unit}s`);
+    }
+    return formatDistance(
+      laterDate.toZonedDateTime('UTC'),
+      earlierDate.toZonedDateTime('UTC'),
+      unit ?? (compare(laterDate, earlierDate) === 0 ? 'day' : undefined),
+      options
+    );
+  }
+  return formatDistance(
+    normalizeTemporalInput(laterDate),
+    normalizeTemporalInput(earlierDate),
+    singularUnit(options?.unit),
+    options
+  );
+}
 
-  // Determine unit if not specified
+function singularUnit(
+  unit: Intl.RelativeTimeFormatUnit | undefined
+): Intl.RelativeTimeFormatUnitSingular | undefined {
   // SAFETY: Intl's plural units are its singular units plus a final "s".
-  let unit = options?.unit?.replace(/s$/, '') as Intl.RelativeTimeFormatUnitSingular | undefined;
+  return unit?.replace(/s$/, '') as Intl.RelativeTimeFormatUnitSingular | undefined;
+}
+
+function formatDistance(
+  zoned1: Temporal.ZonedDateTime,
+  zoned2: Temporal.ZonedDateTime,
+  requestedUnit: Intl.RelativeTimeFormatUnitSingular | undefined,
+  options: IntlFormatDistanceOptions | undefined
+): string {
+  // Determine unit if not specified
+  let unit = requestedUnit;
   if (!unit) {
     const absSeconds = Math.abs(differenceInSeconds(zoned1, zoned2));
     const absMinutes = Math.abs(differenceInMinutes(zoned1, zoned2));
