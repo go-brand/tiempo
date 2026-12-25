@@ -38,8 +38,8 @@ const ALL_UNITS: readonly DurationUnit[] = [
   'nanoseconds'
 ];
 
-// Intl.DurationFormat ships in Node 22+ and modern browsers, but is not yet in
-// TypeScript's default ESNext lib declarations.
+const SUBSECOND_UNITS: readonly DurationUnit[] = ['milliseconds', 'microseconds', 'nanoseconds'];
+
 interface DurationFormatInstance {
   format(duration: Temporal.DurationLike): string;
 }
@@ -100,7 +100,7 @@ export function formatDuration(
     const value = normalized[unit];
     if (value !== 0 || zero || style === 'digital') {
       record[unit] = value;
-      if (zero) {
+      if (zero && !(style === 'digital' && SUBSECOND_UNITS.includes(unit))) {
         intlOptions[`${unit}Display`] = 'always';
       }
     }
@@ -113,7 +113,7 @@ export function formatDuration(
   if (typeof DurationFormat === 'function') {
     return new DurationFormat(locale, intlOptions).format(record);
   }
-  return fallbackFormatDuration(record, locale, style);
+  return fallbackFormatDuration(record, locale, style, zero);
 }
 
 const SINGULAR_UNIT: Record<DurationUnit, string> = {
@@ -129,32 +129,56 @@ const SINGULAR_UNIT: Record<DurationUnit, string> = {
   nanoseconds: 'nanosecond'
 };
 
+const CLOCK_UNITS: readonly DurationUnit[] = ['hours', 'minutes', 'seconds', ...SUBSECOND_UNITS];
+
 function fallbackFormatDuration(
   record: Partial<Record<DurationUnit, number>>,
   locale: string | string[],
-  style: 'long' | 'short' | 'narrow' | 'digital'
+  style: 'long' | 'short' | 'narrow' | 'digital',
+  zero: boolean
 ): string {
-  if (style === 'digital') {
-    const negative = Object.values(record).some((value) => value !== undefined && value < 0);
-    const hours = Math.abs(record.hours ?? 0);
-    const minutes = Math.abs(record.minutes ?? 0);
-    const seconds = Math.abs(record.seconds ?? 0);
-    const clock = [
-      hours.toString(),
-      minutes.toString().padStart(2, '0'),
-      seconds.toString().padStart(2, '0')
-    ].join(':');
-    return negative ? `-${clock}` : clock;
-  }
+  const digital = style === 'digital';
+  const unitStyle = digital ? 'short' : style;
+  const units = (Object.entries(record) as [DurationUnit, number][]).filter(
+    ([unit, value]) => !digital || (!CLOCK_UNITS.includes(unit) && (value !== 0 || zero))
+  );
 
-  const parts = (Object.entries(record) as [DurationUnit, number][]).map(([unit, value], index) => {
-    const displayValue = index > 0 && value < 0 ? Math.abs(value) : value;
-    return new Intl.NumberFormat(locale, {
+  const parts = units.map(([unit, value], index) =>
+    new Intl.NumberFormat(locale, {
       style: 'unit',
       unit: SINGULAR_UNIT[unit],
-      unitDisplay: style
-    }).format(displayValue);
-  });
+      unitDisplay: unitStyle
+    }).format(index > 0 ? Math.abs(value) : value)
+  );
+  if (digital) {
+    const negative = Object.values(record).some((value) => value < 0);
+    parts.push(`${negative && parts.length === 0 ? '-' : ''}${clock(record, locale)}`);
+  }
 
-  return new Intl.ListFormat(locale, { style, type: 'unit' }).format(parts);
+  return new Intl.ListFormat(locale, { style: unitStyle, type: 'unit' }).format(parts);
+}
+
+/** "2:03:04.5" without a sign. Fractions of a second carry over into the seconds. */
+function clock(record: Partial<Record<DurationUnit, number>>, locale: string | string[]): string {
+  const amount = (unit: DurationUnit) => BigInt(Math.abs(record[unit] ?? 0));
+  const nanoseconds =
+    amount('seconds') * 1_000_000_000n +
+    amount('milliseconds') * 1_000_000n +
+    amount('microseconds') * 1_000n +
+    amount('nanoseconds');
+  const fraction = (nanoseconds % 1_000_000_000n).toString().padStart(9, '0');
+  // SAFETY: NumberFormat reads decimal strings exactly; this string is digits, a dot, and digits.
+  const seconds = `${nanoseconds / 1_000_000_000n}.${fraction}` as `${number}`;
+
+  const plain = new Intl.NumberFormat(locale, { useGrouping: false });
+  const padded = new Intl.NumberFormat(locale, {
+    useGrouping: false,
+    minimumIntegerDigits: 2,
+    maximumFractionDigits: 9
+  });
+  return [
+    plain.format(amount('hours')),
+    padded.format(amount('minutes')),
+    padded.format(seconds)
+  ].join(':');
 }
