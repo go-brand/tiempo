@@ -92,7 +92,7 @@ parse('20 de enero de 2026', "d 'de' MMMM 'de' yyyy", { locale: 'es' }); // 2026
 | `XXX`, `XX`, `X` | UTC offset or `Z` | `+02:00`, `+0200`, `Z` |
 | `xxx`, `xx`, `x` | UTC offset | `+02:00`, `+0200`, `+02` |
 
-Names are matched without regard to case, and the longest match wins, so `June` is not read as `Jun`.
+Month names are read in both the form used beside a day (`5 марта`) and the form used alone (`март 2026`). Names are matched without regard to case, and the longest match wins, so `June` is not read as `Jun`.
 
 ## Good to know
 
