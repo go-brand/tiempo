@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatDuration } from '../formatDuration';
 import { intlFormatDistance } from '../intlFormatDistance';
-import { simpleFormat } from '../simpleFormat';
 import { cachedIntl } from './cachedIntl';
 import { Temporal } from './temporal';
 
@@ -11,11 +10,6 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('formatter reuse', () => {
   it.each([
-    [
-      'simpleFormat',
-      'DateTimeFormat',
-      (locale: string) => simpleFormat(zoned, { date: 'full', locale })
-    ],
     [
       'intlFormatDistance',
       'RelativeTimeFormat',
@@ -48,17 +42,5 @@ describe('formatter reuse', () => {
     expect(build).toHaveBeenCalledTimes(51);
     cached('x-0', {});
     expect(build).toHaveBeenCalledTimes(52);
-  });
-});
-
-describe('simpleFormat', () => {
-  it.each([
-    ['en-US', 'Mar 10, 2026', '15:30'],
-    ['es-ES', '10 mar 2026', '15:30'],
-    ['ja-JP', '2026年3月10日', '15:30'],
-    ['zh-CN', '2026年3月10日', '15:30']
-  ])('writes the same text on every runtime in %s', (locale, date, time) => {
-    expect(simpleFormat(zoned, { date: 'full', locale })).toBe(date);
-    expect(simpleFormat(zoned, { time: '24h', locale })).toBe(time);
   });
 });
