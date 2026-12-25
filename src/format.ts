@@ -2,7 +2,8 @@ import { type Temporal, isInstant, isPlainDate } from './shared/temporal';
 import { normalizeTemporalInput } from './shared/normalizeTemporalInput';
 import type { Timezone } from './types';
 import { formatPlainDate, type FormatPlainDateOptions } from './formatPlainDate';
-import { consumeToken } from './shared/formatTokens';
+import { formatDateToken } from './shared/formatDateToken';
+import { formatPattern } from './shared/formatPattern';
 import { intlPart } from './shared/intlPart';
 
 /** Options for `format` with an Instant or ZonedDateTime. */
@@ -74,129 +75,20 @@ export function format(
     zonedDateTime = normalizeTemporalInput(input);
   }
 
-  let result = '';
-  let i = 0;
-  const len = formatStr.length;
-
-  while (i < len) {
-    const char = formatStr[i];
-    if (!char) break;
-
-    // Handle escaped text
-    if (char === "'") {
-      // Check for double single quote (not inside a string, just '')
-      if (i + 1 < len && formatStr[i + 1] === "'") {
-        result += "'";
-        i += 2;
-        continue;
-      }
-      // Find closing quote, handling '' inside the string
-      i++;
-      while (i < len) {
-        if (formatStr[i] === "'") {
-          // Check if it's a doubled quote ''
-          if (i + 1 < len && formatStr[i + 1] === "'") {
-            result += "'";
-            i += 2;
-          } else {
-            // End of quoted string
-            i++;
-            break;
-          }
-        } else {
-          result += formatStr[i];
-          i++;
-        }
-      }
-      continue;
-    }
-
-    // Check for tokens by looking ahead
-    const token = consumeToken(formatStr, i, char);
-    if (token !== null) {
-      result += formatToken(token, zonedDateTime, locale);
-      i += token.length;
-    } else {
-      result += char;
-      i++;
-    }
-  }
-
-  return result;
+  return formatPattern(
+    formatStr,
+    (token, hasDay) =>
+      formatDateToken(token, zonedDateTime, locale, hasDay) ??
+      formatTimeToken(token, zonedDateTime, locale)
+  );
 }
 
-function formatToken(token: string, zonedDateTime: Temporal.ZonedDateTime, locale: string): string {
+function formatTimeToken(
+  token: string,
+  zonedDateTime: Temporal.ZonedDateTime,
+  locale: string
+): string {
   switch (token) {
-    // Era
-    case 'GGGGG':
-      return formatPart(zonedDateTime, 'era', 'narrow', locale);
-    case 'GGGG':
-      return formatPart(zonedDateTime, 'era', 'long', locale);
-    case 'GGG':
-    case 'GG':
-    case 'G':
-      return formatPart(zonedDateTime, 'era', 'short', locale);
-
-    // Year
-    case 'yyyy':
-      return zonedDateTime.year.toString().padStart(4, '0');
-    case 'yyy':
-      return zonedDateTime.year.toString().padStart(3, '0');
-    case 'yy':
-      return (zonedDateTime.year % 100).toString().padStart(2, '0');
-    case 'y':
-      return zonedDateTime.year.toString();
-
-    // Quarter
-    case 'QQQQQ':
-      return Math.ceil(zonedDateTime.month / 3).toString();
-    case 'QQQQ': {
-      const quarter = Math.ceil(zonedDateTime.month / 3);
-      return `${quarter}${getOrdinalSuffix(quarter)} quarter`;
-    }
-    case 'QQQ':
-      return `Q${Math.ceil(zonedDateTime.month / 3)}`;
-    case 'QQ':
-      return Math.ceil(zonedDateTime.month / 3)
-        .toString()
-        .padStart(2, '0');
-    case 'Q':
-      return Math.ceil(zonedDateTime.month / 3).toString();
-
-    // Month
-    case 'MMMMM':
-      return formatPart(zonedDateTime, 'month', 'narrow', locale);
-    case 'MMMM':
-      return formatPart(zonedDateTime, 'month', 'long', locale);
-    case 'MMM':
-      return formatPart(zonedDateTime, 'month', 'short', locale);
-    case 'MM':
-      return zonedDateTime.month.toString().padStart(2, '0');
-    case 'Mo':
-      return `${zonedDateTime.month}${getOrdinalSuffix(zonedDateTime.month)}`;
-    case 'M':
-      return zonedDateTime.month.toString();
-
-    // Day of month
-    case 'do':
-      return `${zonedDateTime.day}${getOrdinalSuffix(zonedDateTime.day)}`;
-    case 'dd':
-      return zonedDateTime.day.toString().padStart(2, '0');
-    case 'd':
-      return zonedDateTime.day.toString();
-
-    // Day of week
-    case 'EEEEEE':
-      return formatPart(zonedDateTime, 'weekday', 'short', locale).slice(0, 2);
-    case 'EEEEE':
-      return formatPart(zonedDateTime, 'weekday', 'narrow', locale);
-    case 'EEEE':
-      return formatPart(zonedDateTime, 'weekday', 'long', locale);
-    case 'EEE':
-    case 'EE':
-    case 'E':
-      return formatPart(zonedDateTime, 'weekday', 'short', locale);
-
     // AM/PM (locale-aware; English widths applied only for ASCII AM/PM)
     case 'aaaaa': {
       const period = getDayPeriod(zonedDateTime, locale);
@@ -265,11 +157,11 @@ function formatToken(token: string, zonedDateTime: Temporal.ZonedDateTime, local
     case 'x':
       return formatTimezoneOffset(zonedDateTime, token);
     case 'zzzz':
-      return formatPart(zonedDateTime, 'timeZoneName', 'long', locale);
+      return intlPart(zonedDateTime, 'timeZoneName', { timeZoneName: 'long' }, locale);
     case 'zzz':
     case 'zz':
     case 'z':
-      return formatPart(zonedDateTime, 'timeZoneName', 'short', locale);
+      return intlPart(zonedDateTime, 'timeZoneName', { timeZoneName: 'short' }, locale);
 
     // Timestamps
     case 'T':
@@ -280,24 +172,6 @@ function formatToken(token: string, zonedDateTime: Temporal.ZonedDateTime, local
     default:
       return token;
   }
-}
-
-function formatPart(
-  zonedDateTime: Temporal.ZonedDateTime,
-  part: 'era' | 'month' | 'weekday' | 'timeZoneName',
-  style: 'narrow' | 'short' | 'long',
-  locale: string
-): string {
-  return intlPart(zonedDateTime, part, { [part]: style }, locale);
-}
-
-function getOrdinalSuffix(num: number): string {
-  const j = num % 10;
-  const k = num % 100;
-  if (j === 1 && k !== 11) return 'st';
-  if (j === 2 && k !== 12) return 'nd';
-  if (j === 3 && k !== 13) return 'rd';
-  return 'th';
 }
 
 function formatTimezoneOffset(zonedDateTime: Temporal.ZonedDateTime, token: string): string {

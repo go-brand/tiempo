@@ -72,5 +72,6 @@ formatDuration({ hours: 0, minutes: 30 }, { zero: true }); // "0 hours, 30 minut
 
 ## Good to know
 
-- Built directly on standard `Intl.DurationFormat` (Node.js 22+ and modern browsers) — no locale files to import or bundle.
+- Built on standard `Intl.DurationFormat`, with no locale files to import or bundle. Where it is missing, as in Node.js 22, the text comes from `Intl.NumberFormat` and `Intl.ListFormat` instead.
+- `digital` puts years to days before the clock and fractions inside the seconds: `1 day, 2:03:04.5`.
 - For fuzzy relative phrases like `"in 3 days"` or `"2 hours ago"`, use [`intlFormatDistance`](/docs/formatting/intl-format-distance).

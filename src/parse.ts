@@ -1,6 +1,7 @@
 import { Temporal } from './shared/temporal';
 import { consumeToken } from './shared/formatTokens';
 import { intlPart } from './shared/intlPart';
+import { monthName } from './shared/monthName';
 import type { Timezone } from './types';
 
 /** Options for `parse`. */
@@ -177,7 +178,8 @@ function readFields(text: string, pattern: string, locale: string): Fields {
         length = lower.length;
       }
     });
-    if (best === -1) throw fail(`expected one of ${candidates.join(', ')} at position ${position}`);
+    if (best === -1)
+      throw fail(`expected one of ${[...new Set(candidates)].join(', ')} at position ${position}`);
     position += length;
     return best;
   };
@@ -220,7 +222,7 @@ function readFields(text: string, pattern: string, locale: string): Fields {
         break;
       case 'MMMM':
       case 'MMM':
-        fields.month = name(monthNames(locale, token === 'MMMM' ? 'long' : 'short')) + 1;
+        fields.month = (name(monthNames(locale, token === 'MMMM' ? 'long' : 'short')) % 12) + 1;
         break;
       case 'MM':
         fields.month = Number(digits(2, 2));
@@ -314,14 +316,16 @@ function normalizeOffset(offset: string): string {
 
 // Names come from Intl exactly as format writes them, so what format writes, parse reads.
 function monthNames(locale: string, style: 'long' | 'short'): string[] {
-  return Array.from({ length: 12 }, (_, index) =>
-    intlPart(
-      Temporal.ZonedDateTime.from({ year: 2000, month: index + 1, day: 15, timeZone: 'UTC' }),
-      'month',
-      { month: style },
-      locale
-    )
-  );
+  const names = (besideDay: boolean) =>
+    Array.from({ length: 12 }, (_, index) =>
+      monthName(
+        Temporal.ZonedDateTime.from({ year: 2000, month: index + 1, day: 15, timeZone: 'UTC' }),
+        style,
+        locale,
+        besideDay
+      )
+    );
+  return [...names(false), ...names(true)];
 }
 
 function weekdayNames(locale: string, style: 'long' | 'short'): string[] {

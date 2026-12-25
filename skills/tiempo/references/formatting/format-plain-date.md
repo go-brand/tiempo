@@ -47,5 +47,6 @@ formatPlainDate(toPlainDate('2026-08-14'), 'EEEE d MMMM yyyy', { locale: 'fr-FR'
 
 ## Good to know
 
+- Month names take the form the language uses in a date: with a day in the pattern, Russian `MMMM` prints `марта` (`5 марта`), and without one `март` (`март 2026`).
 - Names follow the date's calendar, not the locale's: an ISO date in `fa-IR` gets Gregorian month names, matching the numbers. For another calendar, convert first, for example with `date.withCalendar('persian')`.
 - Time tokens are printed as is: `'HH:mm'` gives `"HH:mm"`.

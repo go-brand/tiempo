@@ -40,7 +40,7 @@ Each row combines a function's overloads. For the exact input → output pairs a
 | `format` | ✅ | ✅ | ✅ | · | · | `string` |
 | `formatDuration` | · | · | · | · | `Duration` | `string` |
 | `formatPlainDate` | · | · | ✅ | · | · | `string` |
-| `intlFormatDistance` | ✅ | ✅ | · | · | · | `string` |
+| `intlFormatDistance` | ✅ | ✅ | ✅ | · | · | `string` |
 | `parse` | · | · | · | · | `string` | `ZonedDateTime` / `PlainDate` |
 | `simpleFormat` | ✅ | ✅ | ✅ | · | · | `string` |
 
@@ -559,6 +559,7 @@ intervalToDuration(interval: { start: Instant | ZonedDateTime; end: Instant | Zo
 
 ```ts
 intlFormatDistance(laterDate: Instant | ZonedDateTime, earlierDate: Instant | ZonedDateTime, options?: IntlFormatDistanceOptions): string
+intlFormatDistance(laterDate: PlainDate, earlierDate: PlainDate, options?: IntlFormatDistanceOptions): string
 ```
 
 ### isAfter

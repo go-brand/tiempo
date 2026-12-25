@@ -87,6 +87,36 @@ describe('formatDuration', () => {
     }
   });
 
+  it('writes the same digital text with and without Intl.DurationFormat', () => {
+    const durations: Temporal.DurationLike[] = [
+      { days: 1, hours: 2, minutes: 3, seconds: 4, milliseconds: 500 },
+      { years: 1, days: 2 },
+      { days: 0, hours: 1 },
+      { hours: 1234, minutes: 1 },
+      { hours: 1, seconds: 3, milliseconds: 5, microseconds: 6, nanoseconds: 7 },
+      { seconds: 4, milliseconds: 1500 },
+      { days: -1, hours: -2, minutes: -3 },
+      { hours: -2, minutes: -3 }
+    ];
+    const render = () =>
+      ['en-US', 'de-DE', 'es-ES'].flatMap((locale) =>
+        durations.flatMap((duration) => [
+          formatDuration(duration, { locale, style: 'digital' }),
+          formatDuration(duration, { locale, style: 'digital', zero: true })
+        ])
+      );
+    const intl = Intl as unknown as { DurationFormat?: unknown };
+    const original = intl.DurationFormat;
+    const expected = render();
+    intl.DurationFormat = undefined;
+    try {
+      expect(render()).toEqual(expected);
+      expect(formatDuration(durations[0]!, { style: 'digital' })).toBe('1 day, 2:03:04.5');
+    } finally {
+      intl.DurationFormat = original;
+    }
+  });
+
   it('rejects non-duration inputs at typecheck', () => {
     // @ts-expect-error formatDuration expects a Duration or DurationLike, not a PlainDate.
     () => formatDuration(Temporal.PlainDate.from('2025-01-01'));

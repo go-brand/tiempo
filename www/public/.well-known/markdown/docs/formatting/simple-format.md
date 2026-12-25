@@ -63,5 +63,6 @@ simpleFormat(toPlainDate('2024-12-23'), { date: 'auto' }); // "Dec 23, 2024"
 
 ## Good to know
 
+- `date: 'auto'` hides the year when it is the current year in the timezone shown. A `PlainDate` without `timeZone` uses the runtime's timezone.
 - `time: 'compact'` is always English `am`/`pm`, whatever the locale.
 - A `PlainDate` with `time` is not rejected; it formats midnight (`12:00 AM`).

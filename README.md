@@ -64,7 +64,7 @@ Upgrading from version 3? See [what changed in tiempo 4](https://tiempo.gobrand.
 
 ### Native entry (`@gobrand/tiempo/native`)
 
-If every runtime you target has built-in `Temporal`, import from `@gobrand/tiempo/native` and no polyfill reaches your bundle: `0.5 kB` gzipped for `addDays` + `toInstant`, `2.1 kB` for `format`, and `9.6 kB` for the full library:
+If every runtime you target has built-in `Temporal`, import from `@gobrand/tiempo/native` and no polyfill reaches your bundle: `0.5 kB` gzipped for `addDays` + `toInstant`, `2.1 kB` for `format`, and `9.9 kB` for the full library:
 
 ```typescript
 import { toZonedTime, addDays, format } from '@gobrand/tiempo/native';

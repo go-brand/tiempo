@@ -5,7 +5,7 @@ import { parse } from '../parse';
 import { Temporal } from './temporal';
 
 const date = Temporal.PlainDate.from('2025-01-20');
-const locales = ['en-US', 'es-ES', 'ja-JP', 'ar-EG', 'fa-IR', 'th-TH'];
+const locales = ['en-US', 'es-ES', 'ja-JP', 'ar-EG', 'fa-IR', 'th-TH', 'ru-RU', 'pl-PL', 'ca-ES'];
 
 describe('localized names of ISO dates', () => {
   it.each(locales)('are Gregorian in %s, like the numeric tokens', (locale) => {
@@ -15,9 +15,7 @@ describe('localized names of ISO dates', () => {
         month: 'long',
         calendar: 'gregory',
         timeZone: 'UTC'
-      })
-        .formatToParts(value.toZonedDateTime('UTC').epochMilliseconds)
-        .find((part) => part.type === 'month')?.value;
+      }).format(value.toZonedDateTime('UTC').epochMilliseconds);
 
       expect(formatPlainDate(value, 'MMMM', { locale })).toBe(expected);
       expect(format(value.toZonedDateTime('UTC'), 'MMMM', { locale })).toBe(expected);

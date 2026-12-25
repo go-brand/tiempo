@@ -1,18 +1,5 @@
 import type { Temporal } from './temporal';
-
-const MAX_CACHED_FORMATTERS = 50;
-const formatters = new Map<string, Intl.DateTimeFormat>();
-
-function formatterFor(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-  const key = JSON.stringify([locale, options]);
-  let formatter = formatters.get(key);
-  if (formatter === undefined) {
-    formatter = new Intl.DateTimeFormat(locale, options);
-    if (formatters.size >= MAX_CACHED_FORMATTERS) formatters.clear();
-    formatters.set(key, formatter);
-  }
-  return formatter;
-}
+import { dateTimeFormat } from './cachedIntl';
 
 /**
  * @internal
@@ -26,7 +13,7 @@ export function intlPart(
   locale: string
 ): string {
   return (
-    formatterFor(locale, {
+    dateTimeFormat(locale, {
       ...options,
       timeZone: value.timeZoneId,
       calendar: value.calendarId === 'iso8601' ? 'gregory' : value.calendarId

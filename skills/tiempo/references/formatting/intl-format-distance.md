@@ -16,14 +16,26 @@ function intlFormatDistance(
     style?: 'long' | 'short' | 'narrow';
   }
 ): string
+
+function intlFormatDistance(
+  laterDate: Temporal.PlainDate,
+  earlierDate: Temporal.PlainDate,
+  options?: {
+    unit?: Intl.RelativeTimeFormatUnit;
+    locale?: string | string[];
+    localeMatcher?: 'best fit' | 'lookup';
+    numeric?: 'always' | 'auto';
+    style?: 'long' | 'short' | 'narrow';
+  }
+): string
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `laterDate` | `Temporal.Instant \| Temporal.ZonedDateTime` | The moment to describe. If it is before `earlierDate`, the text is in the past. |
-| `earlierDate` | `Temporal.Instant \| Temporal.ZonedDateTime` | The moment to describe it from, usually now. |
+| `laterDate` | `Temporal.Instant \| Temporal.ZonedDateTime \| Temporal.PlainDate` | The moment or date to describe. If it is before `earlierDate`, the text is in the past. |
+| `earlierDate` | `Temporal.Instant \| Temporal.ZonedDateTime \| Temporal.PlainDate` | What to describe it from, usually `now()` or `today()`. A `PlainDate` pairs only with another `PlainDate`. |
 | `options.unit` | `Intl.RelativeTimeFormatUnit` | Force a unit, such as `'day'`. Plurals such as `'days'` mean the same. |
 | `options.locale` | `string \| string[]` | Default: the runtime's locale. |
 | `options.localeMatcher` | `'best fit' \| 'lookup'` | Passed to `Intl.RelativeTimeFormat`. |
@@ -72,7 +84,19 @@ intlFormatDistance(delivery, current, { locale: 'en' }); // tomorrow
 intlFormatDistance(delivery, current, { locale: 'en', numeric: 'always' }); // "in 1 day"
 ```
 
+### Say when an invoice is due
+
+```ts
+import { intlFormatDistance, toPlainDate } from '@gobrand/tiempo';
+
+const current = toPlainDate('2026-03-10'); // today('Europe/Madrid') in an app
+
+intlFormatDistance(toPlainDate('2026-03-13'), current, { locale: 'en' }); // "in 3 days"
+intlFormatDistance(current, current, { locale: 'en' }); // "today"
+```
+
 ## Good to know
 
 - Without `unit`, it uses seconds under 1 minute, minutes under 1 hour, hours under 1 day, days under 7 days, weeks under 4 weeks, months under 12 months, and years after that.
 - Hours, minutes, and seconds count whole units (1 h 59 min is `in 1 hour`). Larger units are rounded, after the unit is picked, so 6.9 days is `in 7 days`, not `in 1 week`.
+- Two `PlainDate` values are compared in days or larger units, with no timezone. Asking for hours, minutes, or seconds throws a `RangeError`, and mixing a `PlainDate` with a timestamp throws a `TypeError`.

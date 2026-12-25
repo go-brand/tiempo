@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Temporal } from './shared/temporal';
 import { simpleFormat } from './simpleFormat';
 
@@ -192,5 +192,32 @@ describe('simpleFormat', () => {
     it('respects locale', () => {
       expect(simpleFormat(pastYearPlain, { date: 'auto', locale: 'de-DE' })).toBe('23. Dez. 2020');
     });
+  });
+});
+
+describe('simpleFormat around New Year', () => {
+  const moment = Temporal.Instant.from('2026-12-31T12:00:00Z');
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each([
+    ['Pacific/Auckland', 'Jan 1'],
+    ['UTC', 'Dec 31'],
+    ['America/New_York', 'Dec 31']
+  ] as const)('auto uses the current year in %s', (timeZone, expected) => {
+    vi.spyOn(Temporal.Now, 'plainDateISO').mockImplementation((zone) =>
+      moment.toZonedDateTimeISO(zone ?? 'America/New_York').toPlainDate()
+    );
+
+    expect(simpleFormat(moment, { date: 'auto', timeZone })).toBe(expected);
+    expect(simpleFormat(moment.toZonedDateTimeISO(timeZone), { date: 'auto' })).toBe(expected);
+  });
+
+  it('auto uses the current year of the runtime for a PlainDate', () => {
+    vi.spyOn(Temporal.Now, 'plainDateISO').mockImplementation((zone) =>
+      moment.toZonedDateTimeISO(zone ?? 'America/New_York').toPlainDate()
+    );
+
+    expect(simpleFormat(Temporal.PlainDate.from('2026-12-31'), { date: 'auto' })).toBe('Dec 31');
   });
 });
