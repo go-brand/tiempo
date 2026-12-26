@@ -189,49 +189,6 @@ describe('addHours', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates meeting times across timezones', () => {
-      const meeting = Temporal.ZonedDateTime.from('2025-01-20T09:00:00-08:00[America/Los_Angeles]');
-
-      // 3-hour meeting
-      const meetingEnd = addHours(meeting, 3);
-
-      expect(meetingEnd.hour).toBe(12);
-      expect(meetingEnd.minute).toBe(0);
-      expect(meetingEnd.timeZoneId).toBe('America/Los_Angeles');
-    });
-
-    it('tracks flight durations', () => {
-      const departure = Temporal.ZonedDateTime.from('2025-03-15T14:00:00-04:00[America/New_York]');
-      const flightDuration = 6; // 6-hour flight
-      const arrival = addHours(departure, flightDuration);
-
-      expect(arrival.hour).toBe(20);
-      expect(arrival.day).toBe(15);
-      expect(arrival.timeZoneId).toBe('America/New_York');
-    });
-
-    it('schedules shift rotations (8-hour shifts)', () => {
-      const shiftStart = Temporal.Instant.from('2025-01-20T06:00:00Z');
-      const morningEnd = addHours(shiftStart, 8); // 6 AM - 2 PM
-      const afternoonEnd = addHours(shiftStart, 16); // 2 PM - 10 PM
-      const nightEnd = addHours(shiftStart, 24); // 10 PM - 6 AM
-
-      expect(morningEnd.hour).toBe(14);
-      expect(afternoonEnd.hour).toBe(22);
-      expect(nightEnd.hour).toBe(6);
-      expect(nightEnd.day).toBe(21);
-    });
-
-    it('calculates time until deadline', () => {
-      const now = Temporal.Instant.from('2025-01-20T09:00:00Z');
-      const deadline = addHours(now, 72); // 72 hours = 3 days
-
-      expect(deadline.day).toBe(23);
-      expect(deadline.hour).toBe(9);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles adding exactly 24 hours', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:00Z');

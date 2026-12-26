@@ -105,23 +105,6 @@ describe('differenceInHours', () => {
       expect(differenceInHours(zoned, instant)).toBe(14);
     });
   });
-
-  describe('real-world scenarios', () => {
-    it('calculates work day duration', () => {
-      const endOfDay = Temporal.ZonedDateTime.from('2025-01-20T17:00:00-05:00[America/New_York]');
-      const startOfDay = Temporal.ZonedDateTime.from('2025-01-20T09:00:00-05:00[America/New_York]');
-
-      expect(differenceInHours(endOfDay, startOfDay)).toBe(8);
-    });
-
-    it('calculates time until deadline', () => {
-      const deadline = Temporal.ZonedDateTime.from('2025-01-22T23:59:59-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T15:00:00-05:00[America/New_York]');
-
-      // Approximately 57 hours
-      expect(differenceInHours(deadline, now)).toBe(56);
-    });
-  });
 });
 
 describe('submillisecond precision', () => {

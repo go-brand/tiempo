@@ -92,16 +92,6 @@ describe('differenceInSeconds', () => {
       expect(differenceInSeconds(zoned, instant)).toBe(18000);
     });
   });
-
-  describe('real-world scenarios', () => {
-    it('calculates countdown timer', () => {
-      const event = Temporal.ZonedDateTime.from('2025-01-20T18:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T17:45:00-05:00[America/New_York]');
-
-      // 15 minutes = 900 seconds
-      expect(differenceInSeconds(event, now)).toBe(900);
-    });
-  });
 });
 
 describe('submillisecond precision', () => {

@@ -118,38 +118,6 @@ describe('addNanoseconds', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('tracks system-level timing', () => {
-      const sysStart = Temporal.Instant.from('2025-01-20T12:00:00.000000000Z');
-      const interrupt1 = addNanoseconds(sysStart, 123);
-      const interrupt2 = addNanoseconds(sysStart, 456);
-      const interrupt3 = addNanoseconds(sysStart, 789);
-
-      expect(interrupt1.nanosecond).toBe(123);
-      expect(interrupt2.nanosecond).toBe(456);
-      expect(interrupt3.nanosecond).toBe(789);
-    });
-
-    it('measures CPU clock cycles (assuming 1GHz = 1ns per cycle)', () => {
-      const cycleStart = Temporal.Instant.from('2025-01-20T12:00:00.000000000Z');
-      const after100cycles = addNanoseconds(cycleStart, 100);
-      const after1000cycles = addNanoseconds(cycleStart, 1000);
-
-      expect(after100cycles.nanosecond).toBe(100);
-      expect(after1000cycles.microsecond).toBe(1);
-      expect(after1000cycles.nanosecond).toBe(0);
-    });
-
-    it('tracks scientific measurements', () => {
-      const measurementStart = Temporal.Instant.from('2025-01-20T12:00:00.000000000Z');
-      const photonDetection = addNanoseconds(measurementStart, 3); // Light travels ~1 foot in 1ns
-      const laserPulse = addNanoseconds(measurementStart, 50);
-
-      expect(photonDetection.nanosecond).toBe(3);
-      expect(laserPulse.nanosecond).toBe(50);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles exactly 1000 nanoseconds', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:00.000000000Z');

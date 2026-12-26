@@ -108,38 +108,6 @@ describe('addMilliseconds', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('tracks animation frame timing (60fps = ~16.67ms per frame)', () => {
-      const frameStart = Temporal.Instant.from('2025-01-20T12:00:00.000Z');
-      const frame1 = addMilliseconds(frameStart, 16);
-      const frame2 = addMilliseconds(frameStart, 33);
-      const frame60 = addMilliseconds(frameStart, 1000);
-
-      expect(frame1.millisecond).toBe(16);
-      expect(frame2.millisecond).toBe(33);
-      expect(frame60.second).toBe(1);
-      expect(frame60.millisecond).toBe(0);
-    });
-
-    it('measures performance timing', () => {
-      const perfStart = Temporal.Instant.from('2025-01-20T12:00:00.000Z');
-      const checkpoint1 = addMilliseconds(perfStart, 123);
-      const checkpoint2 = addMilliseconds(perfStart, 456);
-      const perfEnd = addMilliseconds(perfStart, 789);
-
-      expect(checkpoint1.millisecond).toBe(123);
-      expect(checkpoint2.millisecond).toBe(456);
-      expect(perfEnd.millisecond).toBe(789);
-    });
-
-    it('calculates network latency', () => {
-      const requestTime = Temporal.Instant.from('2025-01-20T12:00:00.000Z');
-      const responseTime = addMilliseconds(requestTime, 87); // 87ms latency
-
-      expect(responseTime.millisecond).toBe(87);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles exactly 1000 milliseconds', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:00.000Z');

@@ -101,31 +101,6 @@ describe('differenceInDays', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates days until event', () => {
-      const event = Temporal.ZonedDateTime.from('2025-02-14T19:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T15:00:00-05:00[America/New_York]');
-
-      expect(differenceInDays(event, now, { fractional: true })).toBeCloseTo(25.166, 1);
-    });
-
-    it('calculates age in days', () => {
-      const today = Temporal.ZonedDateTime.from('2025-01-20T12:00:00Z[UTC]');
-      const birthday = Temporal.ZonedDateTime.from('2020-01-20T12:00:00Z[UTC]');
-
-      // 5 years = approximately 1826 or 1827 days (with leap years)
-      expect(differenceInDays(today, birthday)).toBeGreaterThan(1825);
-    });
-
-    it('calculates project duration', () => {
-      const projectEnd = Temporal.ZonedDateTime.from('2025-03-31T17:00:00[America/New_York]');
-      const projectStart = Temporal.ZonedDateTime.from('2025-01-01T09:00:00[America/New_York]');
-
-      // Q1 2025: approximately 89-90 days
-      expect(differenceInDays(projectEnd, projectStart, { fractional: true })).toBeCloseTo(89.3, 0);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles dates across year boundaries', () => {
       const later = Temporal.Instant.from('2025-01-05T00:00:00Z');

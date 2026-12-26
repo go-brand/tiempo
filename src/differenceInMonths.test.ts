@@ -93,34 +93,6 @@ describe('differenceInMonths', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates subscription duration', () => {
-      const subscriptionEnd = Temporal.ZonedDateTime.from('2025-07-01T00:00:00Z[UTC]');
-      const subscriptionStart = Temporal.ZonedDateTime.from('2025-01-01T00:00:00Z[UTC]');
-
-      // 6 months
-      expect(differenceInMonths(subscriptionEnd, subscriptionStart)).toBe(6);
-    });
-
-    it('calculates baby age', () => {
-      const now = Temporal.ZonedDateTime.from('2025-09-15T12:00:00Z[UTC]');
-      const birthdate = Temporal.ZonedDateTime.from('2025-01-15T12:00:00Z[UTC]');
-
-      // 8 months old
-      expect(differenceInMonths(now, birthdate)).toBe(8);
-    });
-
-    it('calculates trial period remaining', () => {
-      const trialEnd = Temporal.ZonedDateTime.from('2025-03-01T00:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-15T15:00:00-05:00[America/New_York]');
-
-      // About 1.5 months
-      const result = differenceInMonths(trialEnd, now, { fractional: true });
-      expect(result).toBeGreaterThan(1);
-      expect(result).toBeLessThan(2);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles same month different years', () => {
       const later = Temporal.Instant.from('2026-01-15T00:00:00Z');

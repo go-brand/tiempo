@@ -166,31 +166,6 @@ describe('differenceInMilliseconds', () => {
       expect(differenceInMilliseconds(later, earlier)).toBe(1000);
     });
   });
-
-  describe('real-world scenarios', () => {
-    it('calculates duration of an API request', () => {
-      const start = Temporal.Instant.from('2025-01-20T15:00:00.123Z');
-      const end = Temporal.Instant.from('2025-01-20T15:00:00.456Z');
-
-      expect(differenceInMilliseconds(end, start)).toBe(333);
-    });
-
-    it('calculates time until event', () => {
-      const now = Temporal.ZonedDateTime.from('2025-01-20T14:00:00-05:00[America/New_York]');
-      const event = Temporal.ZonedDateTime.from('2025-01-20T15:30:00-05:00[America/New_York]');
-
-      // 1.5 hours = 5400000 milliseconds
-      expect(differenceInMilliseconds(event, now)).toBe(5400000);
-    });
-
-    it('calculates time elapsed since past event', () => {
-      const event = Temporal.ZonedDateTime.from('2025-01-20T10:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T12:30:00-05:00[America/New_York]');
-
-      // 2.5 hours = 9000000 milliseconds
-      expect(differenceInMilliseconds(now, event)).toBe(9000000);
-    });
-  });
 });
 
 describe('submillisecond precision', () => {

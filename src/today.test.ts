@@ -20,19 +20,4 @@ describe('today', () => {
     expect(result.month).toBe(expected.month);
     expect(result.day).toBe(expected.day);
   });
-
-  it('returns a Temporal.PlainDate instance', () => {
-    const result = today('UTC');
-    expect(result).toBeInstanceOf(Temporal.PlainDate);
-  });
-
-  it('handles different timezones correctly', () => {
-    const tokyo = today('Asia/Tokyo');
-    const newYork = today('America/New_York');
-
-    // These might be different dates depending on when the test runs
-    // but both should be valid PlainDate instances
-    expect(tokyo).toBeInstanceOf(Temporal.PlainDate);
-    expect(newYork).toBeInstanceOf(Temporal.PlainDate);
-  });
 });

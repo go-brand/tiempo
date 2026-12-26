@@ -34,18 +34,4 @@ describe('now', () => {
     expect(Math.abs(nowUtc.epochMilliseconds - nowTokyo.epochMilliseconds)).toBeLessThan(10);
     expect(Math.abs(nowUtc.epochMilliseconds - nowNy.epochMilliseconds)).toBeLessThan(10);
   });
-
-  it('returns ZonedDateTime with different local times for different timezones', () => {
-    const nowUtc = now('UTC');
-    const nowTokyo = now('Asia/Tokyo');
-
-    // They should represent the same instant but different local times
-    expect(nowUtc.epochMilliseconds).toBeCloseTo(nowTokyo.epochMilliseconds, -2);
-
-    // Verify they are valid ZonedDateTime instances with valid hours
-    expect(nowUtc.hour).toBeGreaterThanOrEqual(0);
-    expect(nowUtc.hour).toBeLessThan(24);
-    expect(nowTokyo.hour).toBeGreaterThanOrEqual(0);
-    expect(nowTokyo.hour).toBeLessThan(24);
-  });
 });

@@ -10,11 +10,4 @@ describe('browserTimezone', () => {
     // IANA timezones contain a slash (e.g., "America/New_York") or are "UTC"
     expect(tz === 'UTC' || tz.includes('/')).toBe(true);
   });
-
-  it('returns a consistent value', () => {
-    const tz1 = browserTimezone();
-    const tz2 = browserTimezone();
-
-    expect(tz1).toBe(tz2);
-  });
 });

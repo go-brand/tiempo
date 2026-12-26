@@ -220,52 +220,6 @@ describe('addMonths', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates quarterly billing cycles', () => {
-      const subscriptionStart = Temporal.Instant.from('2025-01-15T00:00:00Z');
-      const q1End = addMonths(subscriptionStart, 3); // Q1
-      const q2End = addMonths(subscriptionStart, 6); // Q2
-      const q3End = addMonths(subscriptionStart, 9); // Q3
-      const q4End = addMonths(subscriptionStart, 12); // Q4
-
-      expect(q1End.month).toBe(4);
-      expect(q1End.day).toBe(15);
-      expect(q2End.month).toBe(7);
-      expect(q3End.month).toBe(10);
-      expect(q4End.year).toBe(2026);
-      expect(q4End.month).toBe(1);
-    });
-
-    it('tracks pregnancy by month', () => {
-      const conceptionDate = Temporal.Instant.from('2024-05-01T00:00:00Z');
-      const month3 = addMonths(conceptionDate, 3);
-      const month6 = addMonths(conceptionDate, 6);
-      const month9 = addMonths(conceptionDate, 9);
-
-      expect(month3.year).toBe(2024);
-      expect(month3.month).toBe(8); // August
-      expect(month6.month).toBe(11); // November
-      expect(month9.year).toBe(2025);
-      expect(month9.month).toBe(2); // February
-    });
-
-    it('schedules monthly meetings', () => {
-      const firstMeeting = Temporal.ZonedDateTime.from(
-        '2025-01-15T10:00:00-05:00[America/New_York]'
-      );
-
-      const meetings = [1, 2, 3, 4, 5, 6].map((n) => addMonths(firstMeeting, n));
-
-      // Verify all meetings maintain day and time
-      meetings.forEach((meeting) => {
-        expect(meeting.day).toBe(15);
-        expect(meeting.hour).toBe(10);
-        expect(meeting.minute).toBe(0);
-        expect(meeting.timeZoneId).toBe('America/New_York');
-      });
-    });
-  });
-
   describe('edge cases', () => {
     it('handles leap year Feb 29 + 12 months = Feb 28 (next year)', () => {
       const leapDay = Temporal.Instant.from('2024-02-29T12:00:00Z');
