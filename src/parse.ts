@@ -1,4 +1,5 @@
 import { Temporal } from './shared/temporal';
+import { cachedIntl } from './shared/cachedIntl';
 import { consumeToken } from './shared/formatTokens';
 import { intlPart } from './shared/intlPart';
 import { monthName } from './shared/monthName';
@@ -167,19 +168,20 @@ function readFields(text: string, pattern: string, locale: string): Fields {
     return match[0];
   };
 
-  const name = (candidates: readonly string[]) => {
+  const name = (candidates: readonly Name[]) => {
     const rest = text.slice(position).toLocaleLowerCase(locale);
     let best = -1;
     let length = 0;
-    candidates.forEach((candidate, index) => {
-      const lower = candidate.toLocaleLowerCase(locale);
+    candidates.forEach(({ lower }, index) => {
       if (lower.length > length && rest.startsWith(lower)) {
         best = index;
         length = lower.length;
       }
     });
     if (best === -1)
-      throw fail(`expected one of ${[...new Set(candidates)].join(', ')} at position ${position}`);
+      throw fail(
+        `expected one of ${[...new Set(candidates.map(({ text }) => text))].join(', ')} at position ${position}`
+      );
     position += length;
     return best;
   };
@@ -258,10 +260,7 @@ function readFields(text: string, pattern: string, locale: string): Fields {
       case 'aaa':
       case 'aa':
       case 'a': {
-        const [am, pm] = dayPeriods(locale);
-        const candidates = [am, pm];
-        if (isAsciiAmPm(am) && isAsciiAmPm(pm)) candidates.push('a.m.', 'p.m.');
-        fields.pm = name(candidates) % 2 === 1;
+        fields.pm = name(dayPeriodNames(locale, { hour: 'numeric', hour12: true })) % 2 === 1;
         break;
       }
       case 'mm':
@@ -314,8 +313,16 @@ function normalizeOffset(offset: string): string {
   return `${offset[0]}${parts.length === 1 ? `${parts[0]}:00` : parts.join(':')}`;
 }
 
+interface Name {
+  text: string;
+  lower: string;
+}
+
+const toNames = (texts: string[], locale: string): Name[] =>
+  texts.map((text) => ({ text, lower: text.toLocaleLowerCase(locale) }));
+
 // Names come from Intl exactly as format writes them, so what format writes, parse reads.
-function monthNames(locale: string, style: 'long' | 'short'): string[] {
+const monthNames = cachedIntl((locale: string, style: 'long' | 'short') => {
   const names = (besideDay: boolean) =>
     Array.from({ length: 12 }, (_, index) =>
       monthName(
@@ -325,31 +332,35 @@ function monthNames(locale: string, style: 'long' | 'short'): string[] {
         besideDay
       )
     );
-  return [...names(false), ...names(true)];
-}
+  return toNames([...names(false), ...names(true)], locale);
+});
 
-function weekdayNames(locale: string, style: 'long' | 'short'): string[] {
-  // 3 January 2000 was a Monday.
-  return Array.from({ length: 7 }, (_, index) =>
-    intlPart(
-      Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 3 + index, timeZone: 'UTC' }),
-      'weekday',
-      { weekday: style },
-      locale
-    )
-  );
-}
+const weekdayNames = cachedIntl((locale: string, style: 'long' | 'short') =>
+  toNames(
+    // 3 January 2000 was a Monday.
+    Array.from({ length: 7 }, (_, index) =>
+      intlPart(
+        Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 3 + index, timeZone: 'UTC' }),
+        'weekday',
+        { weekday: style },
+        locale
+      )
+    ),
+    locale
+  )
+);
 
-function dayPeriods(locale: string): [am: string, pm: string] {
-  const at = (hour: number) =>
+const dayPeriodNames = cachedIntl((locale: string, options: Intl.DateTimeFormatOptions) => {
+  const names = [9, 15].map((hour) =>
     intlPart(
       Temporal.ZonedDateTime.from({ year: 2000, month: 1, day: 3, hour, timeZone: 'UTC' }),
       'dayPeriod',
-      { hour: 'numeric', hour12: true },
+      options,
       locale
-    );
-  return [at(9), at(15)];
-}
+    )
+  );
+  return toNames(names.every(isAsciiAmPm) ? [...names, 'a.m.', 'p.m.'] : names, locale);
+});
 
 function isAsciiAmPm(period: string): boolean {
   const normalized = period.toUpperCase().replace(/[.\s]/g, '');
