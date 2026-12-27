@@ -13,9 +13,9 @@ export function consumeToken(formatStr: string, start: number, char: string): st
     return 'do';
   }
 
-  // Count how many consecutive identical characters
+  // Count consecutive identical characters, up to the longest token
   let end = start;
-  while (end < formatStr.length && formatStr[end] === char) {
+  while (end < formatStr.length && end - start < 6 && formatStr[end] === char) {
     end++;
   }
   const count = end - start;
@@ -84,7 +84,7 @@ export function consumeToken(formatStr: string, start: number, char: string): st
   ];
 
   // Try to match from longest to shortest
-  for (let len = Math.min(count, 6); len > 0; len--) {
+  for (let len = count; len > 0; len--) {
     const candidate = char.repeat(len);
     if (validTokens.includes(candidate)) {
       return candidate;

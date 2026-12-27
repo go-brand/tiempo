@@ -108,7 +108,7 @@ export function canonicalRedirect(requestUrl: string): Response | null {
   if (!insecure && !trailingSlash && !movedGuide) return null;
 
   if (insecure) url.protocol = "https:";
-  if (trailingSlash) url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (trailingSlash) url.pathname = url.pathname.replace(/(?<!\/)\/+$/, "") || "/";
   if (movedGuide) url.pathname = url.pathname.replace(/^\/docs\/guides/, "/guides");
   return Response.redirect(url.toString(), 301);
 }

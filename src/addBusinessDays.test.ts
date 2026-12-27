@@ -207,4 +207,22 @@ describe('addBusinessDays', () => {
       expect(addBusinessDays(d('2026-02-02'), -1, allOfJanuary).toString()).toBe('2025-12-31');
     });
   });
+
+  it('matches counting one day at a time, whatever the holidays and their order', () => {
+    const start = date('2025-01-25');
+    for (let seed = 1; seed <= 40; seed++) {
+      const holidays = Array.from({ length: seed }, (_, i) =>
+        start.add({ days: ((i * seed * 7 + i * i) % 61) - 30 })
+      );
+      const closed = new Set(holidays.map(String));
+      for (const days of [-9, -4, -1, 1, 3, 8]) {
+        let expected = start;
+        for (let left = Math.abs(days); left > 0;) {
+          expected = expected.add({ days: Math.sign(days) });
+          if (!isWeekend(expected) && !closed.has(expected.toString())) left--;
+        }
+        expect(addBusinessDays(start, days, holidays).toString()).toBe(expected.toString());
+      }
+    }
+  });
 });

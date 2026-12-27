@@ -70,10 +70,26 @@ describe('toIso9075', () => {
   });
 
   describe('edge cases', () => {
-    it('handles years before 1000 (no 4-digit padding)', () => {
-      // Year 999 should output as "999" not "0999"
+    it('pads years before 1000 to four digits', () => {
       const zoned = Temporal.ZonedDateTime.from('0999-06-15T12:00:00[UTC]');
-      expect(toIso9075(zoned)).toBe('999-06-15 12:00:00');
+      expect(toIso9075(zoned)).toBe('0999-06-15 12:00:00');
+      const year25 = Temporal.Instant.from('0025-01-20T00:00:00Z');
+      expect(toIso9075(year25)).toBe('0025-01-20 00:00:00');
+    });
+
+    it.each(['-000001-12-31', '+010000-01-01'])(
+      'writes a year without a four-digit form as ISO 8601 does: %s',
+      (date) => {
+        const instant = Temporal.Instant.from(`${date}T12:00:00Z`);
+        expect(toIso9075(instant)).toBe(`${date} 12:00:00`);
+      }
+    );
+
+    it('writes the ISO date in local mode for a value in another calendar', () => {
+      const zoned = Temporal.ZonedDateTime.from(
+        '2025-01-20T15:00:00-05:00[America/New_York][u-ca=buddhist]'
+      );
+      expect(toIso9075(zoned, { mode: 'local' })).toBe('2025-01-20 15:00:00');
     });
 
     it('drops sub-second precision (SQL DATETIME compatibility)', () => {
