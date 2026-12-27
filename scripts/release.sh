@@ -4,7 +4,6 @@ set -e
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Check if version type is provided
@@ -40,12 +39,9 @@ fi
 # Make sure we're on main branch
 CURRENT_BRANCH=$(git branch --show-current)
 if [ "$CURRENT_BRANCH" != "main" ]; then
-  echo -e "${YELLOW}Warning: You are on branch '$CURRENT_BRANCH', not 'main'${NC}"
-  read -p "Continue anyway? (y/N) " -n 1 -r
-  echo
-  if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    exit 1
-  fi
+  echo -e "${RED}Error: You are on branch '$CURRENT_BRANCH', not 'main'${NC}"
+  echo "The publish job only accepts tags on main. Run: git switch main"
+  exit 1
 fi
 
 echo -e "${GREEN}Starting release process...${NC}"

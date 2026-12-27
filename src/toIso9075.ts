@@ -35,6 +35,7 @@ export function toIso9075(
  *
  * @param input - A Temporal.ZonedDateTime
  * @param options - Format options
+ * @returns The date in the ISO calendar. Years 0 to 9999 have four digits.
  *
  * @example
  * ```typescript
@@ -61,17 +62,15 @@ export function toIso9075(
     zdt = input.toZonedDateTimeISO('UTC');
   } else {
     // ZonedDateTime: apply mode
-    zdt = mode === 'utc' ? input.toInstant().toZonedDateTimeISO('UTC') : input;
+    zdt =
+      mode === 'utc' ? input.toInstant().toZonedDateTimeISO('UTC') : input.withCalendar('iso8601');
   }
 
-  const year = zdt.year;
-  const month = zdt.month;
-  const day = zdt.day;
   const hour = zdt.hour;
   const minute = zdt.minute;
   const second = zdt.second;
 
-  const datePart = `${year}-${pad(month)}-${pad(day)}`;
+  const datePart = zdt.toPlainDate().toString();
   const timePart = `${pad(hour)}:${pad(minute)}:${pad(second)}`;
 
   if (representation === 'date') return datePart;
