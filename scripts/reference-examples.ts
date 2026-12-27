@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
-import { build } from 'esbuild';
+import { createContext, Script } from 'node:vm';
+import { build, transform } from 'esbuild';
 
 export interface ExampleCheck {
   line: string;
@@ -38,25 +38,41 @@ export function codeBlocks(file: string): string[] {
   return [...text.matchAll(/```(?:ts|typescript)\n([\s\S]*?)```/g)].map((m) => m[1]!);
 }
 
-/** Bundles one block against the source and returns every recorded check. */
-export async function runExample(code: string): Promise<ExampleCheck[]> {
-  const source = [
-    "import { Temporal } from './src/shared/temporal';",
-    "import * as tiempo from './src/index.ts';",
-    // Continuation blocks rely on imports shown earlier on the same page.
-    'Object.assign(globalThis, tiempo, { Temporal });',
-    instrument(code.replaceAll("'@gobrand/tiempo'", "'./src/index.ts'"))
-  ].join('\n');
-  const bundle = await build({
-    stdin: { contents: source, resolveDir: process.cwd(), loader: 'ts' },
+const LIBRARY = '@gobrand/tiempo';
+
+// Bundling the library takes far longer than running an example, so all examples share one bundle.
+let library: Promise<Script> | undefined;
+
+function libraryScript(): Promise<Script> {
+  library ??= build({
+    stdin: {
+      contents: `
+        import { Temporal } from './src/shared/temporal';
+        import * as tiempo from './src/index.ts';
+        globalThis.__tiempo = tiempo;
+        // Continuation blocks rely on imports shown earlier on the same page.
+        Object.assign(globalThis, tiempo, { Temporal });
+      `,
+      resolveDir: process.cwd(),
+      loader: 'ts'
+    },
     bundle: true,
     write: false,
     format: 'iife',
     platform: 'browser',
     logLevel: 'silent'
-  });
+  }).then((bundle) => new Script(bundle.outputFiles[0]!.text));
+  return library;
+}
+
+/** Runs one block against the source, in a realm of its own, and returns every recorded check. */
+export async function runExample(code: string): Promise<ExampleCheck[]> {
+  const [script, example] = await Promise.all([
+    libraryScript(),
+    transform(instrument(code), { loader: 'ts', format: 'cjs', logLevel: 'silent' })
+  ]);
   const checks: ExampleCheck[] = [];
-  const context = {
+  const context = createContext({
     __check(line: string, evaluate: () => unknown, expected: string) {
       const value = evaluate();
       const actual = expected.startsWith('[') ? JSON.stringify(value) : String(value);
@@ -67,8 +83,15 @@ export async function runExample(code: string): Promise<ExampleCheck[]> {
           : expected,
         actual
       });
+    },
+    require(name: string) {
+      if (name !== LIBRARY) throw new Error(`Examples can only import ${LIBRARY}, got ${name}`);
+      return context.__tiempo;
     }
-  };
-  runInNewContext(bundle.outputFiles[0]!.text, context);
+  });
+  script.runInContext(context);
+  new Script(`(function (module, exports) {${example.code}\n})({ exports: {} }, {});`).runInContext(
+    context
+  );
   return checks;
 }
