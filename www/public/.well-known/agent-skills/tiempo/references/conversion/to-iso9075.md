@@ -59,5 +59,5 @@ toIso9075(loggedAt, { representation: 'time' }); // 23:30:15
 
 - Fractional seconds are cut off, not rounded.
 - The date is always written in the ISO calendar, whatever calendar the value uses.
-- Years have four digits. A year outside 0 to 9999 throws a `RangeError`.
+- Years 0 to 9999 have four digits. SQL has no form for other years, so they are written as ISO 8601 does, such as `+010000-01-01`.
 - Guide: [Store dates in a database](https://tiempo.gobrand.app/guides/store-dates-in-a-database)

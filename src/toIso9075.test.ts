@@ -77,12 +77,11 @@ describe('toIso9075', () => {
       expect(toIso9075(year25)).toBe('0025-01-20 00:00:00');
     });
 
-    it.each(['-000001-12-31T12:00:00Z', '+010000-01-01T12:00:00Z'])(
-      'rejects a date that has no four-digit year: %s',
-      (text) => {
-        const instant = Temporal.Instant.from(text);
-        expect(() => toIso9075(instant)).toThrow(RangeError);
-        expect(toIso9075(instant, { representation: 'time' })).toBe('12:00:00');
+    it.each(['-000001-12-31', '+010000-01-01'])(
+      'writes a year without a four-digit form as ISO 8601 does: %s',
+      (date) => {
+        const instant = Temporal.Instant.from(`${date}T12:00:00Z`);
+        expect(toIso9075(instant)).toBe(`${date} 12:00:00`);
       }
     );
 
