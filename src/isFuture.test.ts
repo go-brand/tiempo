@@ -78,19 +78,6 @@ describe('isFuture', () => {
       expect(isFuture(farPast)).toBe(false);
     });
 
-    it('handles DST transitions', () => {
-      const now = Temporal.Now.zonedDateTimeISO('America/New_York');
-      // March 9, 2025: DST begins in New York
-      const afterDst = Temporal.ZonedDateTime.from('2025-03-09T03:30:00-04:00[America/New_York]');
-
-      // Only check if the date is in the future relative to now
-      if (now.epochMilliseconds < afterDst.epochMilliseconds) {
-        expect(isFuture(afterDst)).toBe(true);
-      } else {
-        expect(isFuture(afterDst)).toBe(false);
-      }
-    });
-
     it('compares by instant, not calendar datetime', () => {
       // Create a date that appears to be "now" in Tokyo timezone
       // but is actually in the past

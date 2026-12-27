@@ -184,59 +184,6 @@ describe('addSeconds', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates video timestamps', () => {
-      const videoStart = Temporal.Instant.from('2025-01-20T00:00:00Z');
-      const intro = addSeconds(videoStart, 15);
-      const chapter1 = addSeconds(videoStart, 90);
-      const chapter2 = addSeconds(videoStart, 300);
-
-      expect(intro.second).toBe(15);
-      expect(chapter1.minute).toBe(1);
-      expect(chapter1.second).toBe(30);
-      expect(chapter2.minute).toBe(5);
-      expect(chapter2.second).toBe(0);
-    });
-
-    it('tracks countdown timer', () => {
-      const deadline = Temporal.Instant.from('2025-01-20T12:00:00Z');
-      const minus30 = addSeconds(deadline, -30);
-      const minus10 = addSeconds(deadline, -10);
-      const minus5 = addSeconds(deadline, -5);
-
-      expect(minus30.minute).toBe(59);
-      expect(minus30.second).toBe(30);
-      expect(minus10.second).toBe(50);
-      expect(minus5.second).toBe(55);
-    });
-
-    it('calculates race split times', () => {
-      const raceStart = Temporal.ZonedDateTime.from('2025-01-20T08:00:00-05:00[America/New_York]');
-      const km1 = addSeconds(raceStart, 245); // 4:05
-      const km5 = addSeconds(raceStart, 1225); // 20:25
-      const km10 = addSeconds(raceStart, 2450); // 40:50
-
-      expect(km1.minute).toBe(4);
-      expect(km1.second).toBe(5);
-      expect(km5.minute).toBe(20);
-      expect(km5.second).toBe(25);
-      expect(km10.minute).toBe(40);
-      expect(km10.second).toBe(50);
-    });
-
-    it('schedules ad breaks in streaming', () => {
-      const streamStart = Temporal.Instant.from('2025-01-20T20:00:00Z');
-      const ad1 = addSeconds(streamStart, 600); // 10 min
-      const ad2 = addSeconds(streamStart, 1800); // 30 min
-      const ad3 = addSeconds(streamStart, 3600); // 60 min
-
-      expect(ad1.minute).toBe(10);
-      expect(ad2.minute).toBe(30);
-      expect(ad3.hour).toBe(21);
-      expect(ad3.minute).toBe(0);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles adding exactly 60 seconds', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:30Z');

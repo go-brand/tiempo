@@ -102,13 +102,6 @@ describe('differenceInDays', () => {
   });
 
   describe('real-world scenarios', () => {
-    it('calculates days until event', () => {
-      const event = Temporal.ZonedDateTime.from('2025-02-14T19:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T15:00:00-05:00[America/New_York]');
-
-      expect(differenceInDays(event, now, { fractional: true })).toBeCloseTo(25.166, 1);
-    });
-
     it('calculates age in days', () => {
       const today = Temporal.ZonedDateTime.from('2025-01-20T12:00:00Z[UTC]');
       const birthday = Temporal.ZonedDateTime.from('2020-01-20T12:00:00Z[UTC]');

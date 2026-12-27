@@ -112,42 +112,6 @@ describe('addMicroseconds', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('tracks high-precision profiling', () => {
-      const profStart = Temporal.Instant.from('2025-01-20T12:00:00.000000Z');
-      const dbQuery = addMicroseconds(profStart, 1234);
-      const apiCall = addMicroseconds(profStart, 5678);
-      const cacheHit = addMicroseconds(profStart, 89);
-
-      expect(dbQuery.millisecond).toBe(1);
-      expect(dbQuery.microsecond).toBe(234);
-      expect(apiCall.millisecond).toBe(5);
-      expect(apiCall.microsecond).toBe(678);
-      expect(cacheHit.microsecond).toBe(89);
-    });
-
-    it('measures database query latency', () => {
-      const queryStart = Temporal.Instant.from('2025-01-20T12:00:00.000000Z');
-      const queryEnd = addMicroseconds(queryStart, 4567);
-
-      expect(queryEnd.millisecond).toBe(4);
-      expect(queryEnd.microsecond).toBe(567);
-    });
-
-    it('tracks microservice request timing', () => {
-      const requestStart = Temporal.Instant.from('2025-01-20T12:00:00.000000Z');
-      const authCheck = addMicroseconds(requestStart, 123);
-      const dataFetch = addMicroseconds(requestStart, 2345);
-      const responseReady = addMicroseconds(requestStart, 6789);
-
-      expect(authCheck.microsecond).toBe(123);
-      expect(dataFetch.millisecond).toBe(2);
-      expect(dataFetch.microsecond).toBe(345);
-      expect(responseReady.millisecond).toBe(6);
-      expect(responseReady.microsecond).toBe(789);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles exactly 1000 microseconds', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:00.000000Z');

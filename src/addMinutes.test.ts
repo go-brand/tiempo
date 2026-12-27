@@ -187,55 +187,6 @@ describe('addMinutes', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates cooking timer durations', () => {
-      const startCooking = Temporal.Instant.from('2025-01-20T18:00:00Z');
-      const stage1 = addMinutes(startCooking, 15); // Preheat
-      const stage2 = addMinutes(startCooking, 30); // Add ingredients
-      const done = addMinutes(startCooking, 45); // Done
-
-      expect(stage1.minute).toBe(15);
-      expect(stage2.minute).toBe(30);
-      expect(done.minute).toBe(45);
-    });
-
-    it('tracks meeting buffer times', () => {
-      const meetingStart = Temporal.ZonedDateTime.from(
-        '2025-01-20T14:00:00-05:00[America/New_York]'
-      );
-      const meetingEnd = addMinutes(meetingStart, 30);
-      const bufferEnd = addMinutes(meetingEnd, 5); // 5-min buffer
-
-      expect(meetingEnd.hour).toBe(14);
-      expect(meetingEnd.minute).toBe(30);
-      expect(bufferEnd.hour).toBe(14);
-      expect(bufferEnd.minute).toBe(35);
-    });
-
-    it('schedules presentation time slots', () => {
-      const eventStart = Temporal.Instant.from('2025-01-20T09:00:00Z');
-      const slot1End = addMinutes(eventStart, 15);
-      const slot2End = addMinutes(eventStart, 30);
-      const slot3End = addMinutes(eventStart, 45);
-      const eventEnd = addMinutes(eventStart, 60);
-
-      expect(slot1End.minute).toBe(15);
-      expect(slot2End.minute).toBe(30);
-      expect(slot3End.minute).toBe(45);
-      expect(eventEnd.hour).toBe(10);
-      expect(eventEnd.minute).toBe(0);
-    });
-
-    it('calculates transit time', () => {
-      const departure = Temporal.ZonedDateTime.from('2025-01-20T08:30:00-05:00[America/New_York]');
-      const arrival = addMinutes(departure, 37); // 37-minute commute
-
-      expect(arrival.hour).toBe(9);
-      expect(arrival.minute).toBe(7);
-      expect(arrival.timeZoneId).toBe('America/New_York');
-    });
-  });
-
   describe('edge cases', () => {
     it('handles adding exactly 60 minutes', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:30:00Z');

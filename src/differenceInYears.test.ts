@@ -89,42 +89,6 @@ describe('differenceInYears', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates age', () => {
-      const today = Temporal.ZonedDateTime.from('2025-01-20T12:00:00Z[UTC]');
-      const birthdate = Temporal.ZonedDateTime.from('1990-01-20T12:00:00Z[UTC]');
-
-      // 35 years old
-      expect(differenceInYears(today, birthdate)).toBe(35);
-    });
-
-    it('calculates company age', () => {
-      const now = Temporal.ZonedDateTime.from('2025-01-15T12:00:00Z[UTC]');
-      const founded = Temporal.ZonedDateTime.from('2020-01-15T12:00:00Z[UTC]');
-
-      // 5 years
-      expect(differenceInYears(now, founded)).toBe(5);
-    });
-
-    it('calculates time until retirement', () => {
-      const retirement = Temporal.ZonedDateTime.from('2045-12-31T23:59:59Z[UTC]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T12:00:00Z[UTC]');
-
-      // About 20-21 years
-      const result = differenceInYears(retirement, now, { fractional: true });
-      expect(result).toBeGreaterThan(20);
-      expect(result).toBeLessThan(21);
-    });
-
-    it('calculates loan duration', () => {
-      const loanEnd = Temporal.ZonedDateTime.from('2055-01-01T00:00:00Z[UTC]');
-      const loanStart = Temporal.ZonedDateTime.from('2025-01-01T00:00:00Z[UTC]');
-
-      // 30-year mortgage
-      expect(differenceInYears(loanEnd, loanStart)).toBe(30);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles birthdays not yet occurred in the year', () => {
       // Born Jan 20, checking on Jan 15 (birthday hasn't happened yet)

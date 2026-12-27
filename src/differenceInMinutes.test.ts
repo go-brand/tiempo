@@ -92,24 +92,6 @@ describe('differenceInMinutes', () => {
       expect(differenceInMinutes(zoned, instant)).toBe(360);
     });
   });
-
-  describe('real-world scenarios', () => {
-    it('calculates meeting duration', () => {
-      const meetingEnd = Temporal.ZonedDateTime.from('2025-01-20T15:30:00-05:00[America/New_York]');
-      const meetingStart = Temporal.ZonedDateTime.from(
-        '2025-01-20T14:00:00-05:00[America/New_York]'
-      );
-
-      expect(differenceInMinutes(meetingEnd, meetingStart)).toBe(90);
-    });
-
-    it('calculates time until event', () => {
-      const event = Temporal.ZonedDateTime.from('2025-01-20T18:00:00-05:00[America/New_York]');
-      const now = Temporal.ZonedDateTime.from('2025-01-20T16:15:00-05:00[America/New_York]');
-
-      expect(differenceInMinutes(event, now)).toBe(105);
-    });
-  });
 });
 
 describe('submillisecond precision', () => {

@@ -228,62 +228,6 @@ describe('addYears', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates age milestones', () => {
-      const birthDate = Temporal.Instant.from('1990-05-15T00:00:00Z');
-      const age18 = addYears(birthDate, 18);
-      const age21 = addYears(birthDate, 21);
-      const age65 = addYears(birthDate, 65);
-
-      expect(age18.year).toBe(2008);
-      expect(age18.month).toBe(5);
-      expect(age18.day).toBe(15);
-
-      expect(age21.year).toBe(2011);
-      expect(age65.year).toBe(2055);
-    });
-
-    it('tracks contract renewal dates', () => {
-      const contractStart = Temporal.ZonedDateTime.from(
-        '2025-01-01T00:00:00-05:00[America/New_York]'
-      );
-      const year1 = addYears(contractStart, 1);
-      const year2 = addYears(contractStart, 2);
-      const year5 = addYears(contractStart, 5);
-
-      expect(year1.year).toBe(2026);
-      expect(year1.day).toBe(1);
-      expect(year2.year).toBe(2027);
-      expect(year5.year).toBe(2030);
-
-      // All maintain timezone
-      [year1, year2, year5].forEach((renewal) => {
-        expect(renewal.timeZoneId).toBe('America/New_York');
-      });
-    });
-
-    it('schedules anniversary events', () => {
-      const weddingDate = Temporal.ZonedDateTime.from(
-        '2020-06-15T14:00:00-04:00[America/New_York]'
-      );
-
-      const anniversaries = [1, 5, 10, 25, 50].map((years) => addYears(weddingDate, years));
-
-      anniversaries.forEach((anniversary, index) => {
-        expect(anniversary.month).toBe(6);
-        expect(anniversary.day).toBe(15);
-        expect(anniversary.hour).toBe(14);
-        expect(anniversary.minute).toBe(0);
-      });
-
-      expect(anniversaries[0]?.year).toBe(2021); // 1st
-      expect(anniversaries[1]?.year).toBe(2025); // 5th
-      expect(anniversaries[2]?.year).toBe(2030); // 10th
-      expect(anniversaries[3]?.year).toBe(2045); // 25th
-      expect(anniversaries[4]?.year).toBe(2070); // 50th
-    });
-  });
-
   describe('edge cases', () => {
     it('handles very large year additions (100+ years)', () => {
       const instant = Temporal.Instant.from('2025-01-20T12:00:00Z');

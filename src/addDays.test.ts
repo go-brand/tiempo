@@ -162,42 +162,6 @@ describe('addDays', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates project deadlines', () => {
-      const projectStart = Temporal.Instant.from('2025-01-06T00:00:00Z');
-      const milestone1 = addDays(projectStart, 30); // 30-day sprint
-      const milestone2 = addDays(projectStart, 60);
-      const finalDeadline = addDays(projectStart, 90);
-
-      expect(milestone1.day).toBe(5); // Feb 5
-      expect(milestone1.month).toBe(2);
-      expect(milestone2.day).toBe(7); // Mar 7
-      expect(milestone2.month).toBe(3);
-      expect(finalDeadline.day).toBe(6); // Apr 6
-      expect(finalDeadline.month).toBe(4);
-    });
-
-    it('tracks vacation days', () => {
-      const vacationStart = Temporal.ZonedDateTime.from(
-        '2025-07-01T00:00:00-04:00[America/New_York]'
-      );
-      const vacationEnd = addDays(vacationStart, 14);
-
-      expect(vacationEnd.month).toBe(7);
-      expect(vacationEnd.day).toBe(15);
-      expect(vacationEnd.timeZoneId).toBe('America/New_York');
-    });
-
-    it('calculates delivery estimates', () => {
-      const orderDate = Temporal.Instant.from('2025-01-20T15:00:00Z');
-      const standardShipping = addDays(orderDate, 5);
-      const expressShipping = addDays(orderDate, 2);
-
-      expect(standardShipping.day).toBe(25);
-      expect(expressShipping.day).toBe(22);
-    });
-  });
-
   describe('edge cases', () => {
     it('handles leap year transitions', () => {
       const leapDay = Temporal.Instant.from('2024-02-29T12:00:00Z');

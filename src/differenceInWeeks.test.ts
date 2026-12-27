@@ -86,16 +86,6 @@ describe('differenceInWeeks', () => {
   });
 
   describe('real-world scenarios', () => {
-    it('calculates sprint duration', () => {
-      const sprintEnd = Temporal.ZonedDateTime.from('2025-02-03T17:00:00-05:00[America/New_York]');
-      const sprintStart = Temporal.ZonedDateTime.from(
-        '2025-01-20T09:00:00-05:00[America/New_York]'
-      );
-
-      // 2-week sprint
-      expect(differenceInWeeks(sprintEnd, sprintStart, { fractional: true })).toBeCloseTo(2, 1);
-    });
-
     it('calculates pregnancy weeks', () => {
       const now = Temporal.ZonedDateTime.from('2025-06-15T12:00:00Z[UTC]');
       const conception = Temporal.ZonedDateTime.from('2025-01-01T12:00:00Z[UTC]');

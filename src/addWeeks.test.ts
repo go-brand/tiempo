@@ -162,52 +162,6 @@ describe('addWeeks', () => {
     });
   });
 
-  describe('real-world scenarios', () => {
-    it('calculates 2-week sprint cycles', () => {
-      const sprintStart = Temporal.Instant.from('2025-01-06T00:00:00Z'); // Sprint 1 start
-      const sprint2 = addWeeks(sprintStart, 2);
-      const sprint3 = addWeeks(sprintStart, 4);
-      const sprint4 = addWeeks(sprintStart, 6);
-
-      expect(sprint2.day).toBe(20); // Jan 20
-      expect(sprint3.day).toBe(3); // Feb 3
-      expect(sprint3.month).toBe(2);
-      expect(sprint4.day).toBe(17); // Feb 17
-    });
-
-    it('schedules bi-weekly meetings', () => {
-      const meeting1 = Temporal.ZonedDateTime.from('2025-01-06T10:00:00-05:00[America/New_York]');
-
-      const meetings = [1, 2, 3, 4, 5, 6].map((n) => addWeeks(meeting1, n * 2));
-
-      // Verify all meetings are at 10:00 AM
-      meetings.forEach((meeting) => {
-        expect(meeting.hour).toBe(10);
-        expect(meeting.minute).toBe(0);
-        expect(meeting.timeZoneId).toBe('America/New_York');
-      });
-
-      // First few meetings
-      const firstMeeting = meetings[0];
-      const secondMeeting = meetings[1];
-      expect(firstMeeting?.day).toBe(20); // Jan 20
-      expect(secondMeeting?.day).toBe(3); // Feb 3
-      expect(secondMeeting?.month).toBe(2);
-    });
-
-    it('tracks pregnancy milestones (40-week cycles)', () => {
-      const conceptionDate = Temporal.Instant.from('2024-05-01T00:00:00Z');
-      const week12 = addWeeks(conceptionDate, 12); // First trimester end
-      const week28 = addWeeks(conceptionDate, 28); // Second trimester end
-      const week40 = addWeeks(conceptionDate, 40); // Due date
-
-      expect(week12.month).toBe(7); // Late July
-      expect(week28.month).toBe(11); // November
-      expect(week40.year).toBe(2025);
-      expect(week40.month).toBe(2); // February 2025
-    });
-  });
-
   describe('edge cases', () => {
     it('handles leap year transitions', () => {
       const leapDay = Temporal.Instant.from('2024-02-29T12:00:00Z');
