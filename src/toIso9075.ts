@@ -35,6 +35,7 @@ export function toIso9075(
  *
  * @param input - A Temporal.ZonedDateTime
  * @param options - Format options
+ * @returns The date in the ISO calendar with a four-digit year. Years outside 0 to 9999 throw a RangeError.
  *
  * @example
  * ```typescript
@@ -61,17 +62,21 @@ export function toIso9075(
     zdt = input.toZonedDateTimeISO('UTC');
   } else {
     // ZonedDateTime: apply mode
-    zdt = mode === 'utc' ? input.toInstant().toZonedDateTimeISO('UTC') : input;
+    zdt =
+      mode === 'utc' ? input.toInstant().toZonedDateTimeISO('UTC') : input.withCalendar('iso8601');
   }
 
   const year = zdt.year;
+  if (representation !== 'time' && (year < 0 || year > 9999)) {
+    throw new RangeError(`ISO 9075 dates have a four-digit year, got ${year}`);
+  }
   const month = zdt.month;
   const day = zdt.day;
   const hour = zdt.hour;
   const minute = zdt.minute;
   const second = zdt.second;
 
-  const datePart = `${year}-${pad(month)}-${pad(day)}`;
+  const datePart = `${pad(year, 4)}-${pad(month)}-${pad(day)}`;
   const timePart = `${pad(hour)}:${pad(minute)}:${pad(second)}`;
 
   if (representation === 'date') return datePart;
@@ -79,6 +84,6 @@ export function toIso9075(
   return `${datePart} ${timePart}`;
 }
 
-function pad(n: number): string {
-  return n.toString().padStart(2, '0');
+function pad(n: number, length = 2): string {
+  return n.toString().padStart(length, '0');
 }
