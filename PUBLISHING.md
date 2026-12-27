@@ -6,20 +6,28 @@ This repository uses automated publishing via GitHub Actions. Here's how it work
 
 The `publish` job in `.github/workflows/ci.yml` uses npm trusted publishing: GitHub Actions gives the job an OIDC token, and npm exchanges it for a short-lived publish token. There is no npm token in GitHub Secrets, so nothing expires. npm also attaches a provenance attestation to each release.
 
-### 1. Add a trusted publisher on npmjs.com
+### 1. Create the `release` environment on GitHub
+
+The `publish` job runs in a GitHub environment, so each release waits for approval.
+
+1. Go to https://github.com/go-brand/tiempo/settings/environments and open `release` (create it if it is missing).
+2. Turn on **Required reviewers** and add the maintainers who may release.
+3. Under **Deployment branches and tags**, choose **Selected branches and tags** and add the tag rule `v*`.
+
+### 2. Add a trusted publisher on npmjs.com
 
 1. Go to https://www.npmjs.com/package/@gobrand/tiempo/access (package **Settings**) and find **Trusted publishing**.
 2. Choose **GitHub Actions** and fill in exactly (all fields are case-sensitive):
    - Organization or user: `go-brand`
    - Repository: `tiempo`
    - Workflow filename: `ci.yml` (filename only, not the path)
-   - Environment name: leave empty
+   - Environment name: `release`
 3. Under **Allowed actions**, select **npm publish**. New configurations allow only `npm stage publish` by default, and the workflow runs `npm publish`.
 4. Save. npm does not check the configuration when you save it; mistakes show up only when the workflow publishes.
 
 A new configuration expires if it has not completed a successful publish within 2 days. Add it shortly before you run `pnpm release`. If it expires, delete it and add it again.
 
-### 2. Lock down token publishing (after the first successful release)
+### 3. Lock down token publishing (after the first successful release)
 
 Once a release has published through the workflow:
 
@@ -72,6 +80,8 @@ pnpm release major    # 0.1.0 → 1.0.0
 
 4. **GitHub Actions will**:
    - Run all tests again
+   - Wait for a reviewer to approve the `release` environment
+   - Check that the tag matches `package.json` and is on `main`
    - Build the package
    - Publish to npm through trusted publishing, with provenance
    - Publish to JSR
@@ -129,7 +139,7 @@ Examples:
 ### `ENEEDAUTH`, `E404 PUT`, or "Unable to authenticate" in the publish job
 npm rejected the OIDC exchange. Check, on the package's Trusted publishing settings:
 - The configuration exists and has not expired (it must publish within 2 days of creation)
-- Organization `go-brand`, repository `tiempo`, workflow filename `ci.yml`, no environment
+- Organization `go-brand`, repository `tiempo`, workflow filename `ci.yml`, environment `release`
 - **npm publish** is an allowed action
 
 Also check that the `publish` job still has `id-token: write` and runs on a GitHub-hosted runner, and that `repository.url` in `package.json` is `https://github.com/go-brand/tiempo.git`. After fixing the settings, re-run the failed `publish` job from the Actions page; the tag is already pushed.
