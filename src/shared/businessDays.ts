@@ -63,23 +63,21 @@ function targetDate(
   holidays: readonly Temporal.PlainDate[]
 ): Temporal.PlainDate {
   let result = addWeekdays(start, days);
-  const dates = weekdayHolidays(holidays);
-  if (dates.length === 0 || days === 0) return result;
+  if (days === 0) return result;
 
-  // Each holiday passed over pushes the result one more business day along.
-  // Repeat until a stretch passes no holiday, which also leaves the result off one.
+  // Each holiday on the way pushes the result one more business day along. Taking them in order
+  // of travel visits each one once.
   const step = days < 0 ? -1 : 1;
-  for (let from = start; ;) {
-    const to = result;
-    const skipped = dates.filter((date) =>
-      step > 0
-        ? Temporal.PlainDate.compare(date, from) > 0 && Temporal.PlainDate.compare(date, to) <= 0
-        : Temporal.PlainDate.compare(date, from) < 0 && Temporal.PlainDate.compare(date, to) >= 0
-    ).length;
-    if (skipped === 0) return result;
-    from = to;
-    result = addWeekdays(result, step * skipped);
+  const isPast = (date: Temporal.PlainDate, limit: Temporal.PlainDate) =>
+    Temporal.PlainDate.compare(date, limit) * step > 0;
+  const ahead = weekdayHolidays(holidays)
+    .filter((date) => isPast(date, start))
+    .sort((a, b) => Temporal.PlainDate.compare(a, b) * step);
+  for (const holiday of ahead) {
+    if (isPast(holiday, result)) break;
+    result = addWeekdays(result, step);
   }
+  return result;
 }
 
 /**
