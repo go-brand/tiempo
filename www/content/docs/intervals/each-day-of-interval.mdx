@@ -73,5 +73,6 @@ eachDayOfInterval({ start: checkOut, end: checkIn }); // []
 
 ## Good to know
 
+- The whole list is built at once. If people choose the range, set your own longest range before calling.
 - Both ends count: 14 to 17 July is 4 dates, while [differenceInDays](/docs/difference/difference-in-days) counts 3 nights.
 - Mixing a PlainDate with an Instant or ZonedDateTime is a TypeScript error and throws a `TypeError`.

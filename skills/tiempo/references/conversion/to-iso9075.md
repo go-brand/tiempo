@@ -58,4 +58,6 @@ toIso9075(loggedAt, { representation: 'time' }); // 23:30:15
 ## Good to know
 
 - Fractional seconds are cut off, not rounded.
+- The date is always written in the ISO calendar, whatever calendar the value uses.
+- Years have four digits. A year outside 0 to 9999 throws a `RangeError`.
 - Guide: [Store dates in a database](https://tiempo.gobrand.app/guides/store-dates-in-a-database)

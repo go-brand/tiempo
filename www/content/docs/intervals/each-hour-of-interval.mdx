@@ -60,4 +60,5 @@ fallBack.map(String); // ['2026-11-01T00:00:00-04:00[America/New_York]', '2026-1
 
 ## Good to know
 
+- The whole list is built at once. If people choose the range, set your own longest range before calling.
 - Entries follow the local clock. In a zone with a 30-minute DST shift, such as Australia/Lord_Howe, the partial hour starts at the transition (for example 02:30) and later entries return to :00.
