@@ -85,6 +85,18 @@ describe('differenceInWeeks', () => {
     });
   });
 
+  describe('real-world scenarios', () => {
+    it('calculates pregnancy weeks', () => {
+      const now = Temporal.ZonedDateTime.from('2025-06-15T12:00:00Z[UTC]');
+      const conception = Temporal.ZonedDateTime.from('2025-01-01T12:00:00Z[UTC]');
+
+      // Approximately 23-24 weeks
+      const weeks = differenceInWeeks(now, conception, { fractional: true });
+      expect(weeks).toBeGreaterThan(23);
+      expect(weeks).toBeLessThan(25);
+    });
+  });
+
   describe('edge cases', () => {
     it('handles dates across year boundaries', () => {
       const later = Temporal.Instant.from('2025-01-12T00:00:00Z');
