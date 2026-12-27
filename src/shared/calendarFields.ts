@@ -15,14 +15,18 @@ export function withCalendarFields(value: Dated): Temporal.PlainDate | Temporal.
 
 /**
  * @internal
- * Two values with calendar fields. Throws when one is a PlainDate and the other a timestamp.
+ * Two values with calendar fields in one calendar: their own when they share it, ISO when they
+ * differ. Throws when one is a PlainDate and the other a timestamp.
  */
 export function pairWithCalendarFields(
   a: Dated,
   b: Dated
 ): [Temporal.PlainDate | Temporal.ZonedDateTime, Temporal.PlainDate | Temporal.ZonedDateTime] {
   assertSameDomain(a, b);
-  return [withCalendarFields(a), withCalendarFields(b)];
+  const [first, second] = [withCalendarFields(a), withCalendarFields(b)];
+  return first.calendarId === second.calendarId
+    ? [first, second]
+    : [first.withCalendar('iso8601'), second.withCalendar('iso8601')];
 }
 
 /**
